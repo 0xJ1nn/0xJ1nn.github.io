@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;width:100%;height:100%;container-type:inline-size;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#152235 0%,#0A111C 70%);box-shadow:inset 0 0 0 1px rgba(221,230,244,.14)">
+  <div style="position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 34%,0 60%);background:{{ g.block }}"></div>
+  <div style="position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 34%,0 60%);background:repeating-linear-gradient(-58deg,rgba(255,255,255,.07) 0 1px,transparent 1px 7cqw)"></div>
+  <div style="position:absolute;inset:0;clip-path:polygon(0 59.4%,100% 33.4%,100% 34.6%,0 60.6%);background:linear-gradient(90deg,rgba(0,123,255,.2),#7DB9FF 50%,rgba(0,123,255,.2))"></div>
+  <div style="position:absolute;inset:0;clip-path:polygon(0 57%,100% 31%,100% 37%,0 63%);background:linear-gradient(90deg,transparent,rgba(0,123,255,.45) 50%,transparent);filter:blur(3px)"></div>
+  <div style="position:absolute;top:7cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;align-items:center;font:600 5.6cqw/1 'Space Grotesk',sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.92)">
+    <span>{{ g.sysShort }}</span><span style="opacity:.7">{{ g.year }}</span>
+  </div>
+  <div style="position:absolute;left:7cqw;right:7cqw;bottom:8cqw;display:flex;flex-direction:column;gap:3cqw">
+    <span style="font:700 13cqw/0.94 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance">{{ g.title }}</span>
+    <span style="font:500 5cqw/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9AA8BC">{{ g.sys }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:300,&quot;height&quot;:400},&quot;g&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title:string,sys:string,sysShort:string,year:number,block:string}&quot;,&quot;default&quot;:{&quot;title&quot;:&quot;Lanterns of Vell&quot;,&quot;sys&quot;:&quot;Nintendo DS&quot;,&quot;sysShort&quot;:&quot;NDS&quot;,&quot;year&quot;:2008,&quot;block&quot;:&quot;oklch(0.56 0.11 220)&quot;}}}"></script>
+</body>
+</html>

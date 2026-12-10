@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300..600,0..1,0&display=block">
+<style>
+@font-face{font-family:'Space Grotesk';src:url(src/assets/fonts/SpaceGrotesk-Regular.ttf);font-weight:400}
+@font-face{font-family:'Space Grotesk';src:url(src/assets/fonts/SpaceGrotesk-Medium.ttf);font-weight:500}
+@font-face{font-family:'Space Grotesk';src:url(src/assets/fonts/SpaceGrotesk-SemiBold.ttf);font-weight:600}
+@font-face{font-family:'Space Grotesk';src:url(src/assets/fonts/SpaceGrotesk-Bold.ttf);font-weight:700}
+@font-face{font-family:Manrope;src:url(src/assets/fonts/Manrope-Regular.ttf);font-weight:400}
+@font-face{font-family:Manrope;src:url(src/assets/fonts/Manrope-Medium.ttf);font-weight:500}
+@font-face{font-family:Manrope;src:url(src/assets/fonts/Manrope-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Manrope;src:url(src/assets/fonts/Manrope-Bold.ttf);font-weight:700}
+@font-face{font-family:Manrope;src:url(src/assets/fonts/Manrope-ExtraBold.ttf);font-weight:800}
+@keyframes ez-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes ez-spin{to{transform:rotate(360deg)}}
+@keyframes ez-sweep{0%{transform:translate(-120%,-120%)}60%,100%{transform:translate(120%,120%)}}
+@keyframes ez-pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ez-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ez-shimmer{from{background-position:150% 0}to{background-position:-150% 0}}
+@keyframes ez-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes ez-drift{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+body{margin:0;background:#02050A}
+*{box-sizing:border-box}
+a{color:#4DA3FF;text-decoration:none}a:hover{color:#0086FF}
+.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';-webkit-font-smoothing:antialiased}
+</style>
+</helmet>
+<div style="position:fixed;inset:0;background:#02050A;overflow:hidden;font-family:Manrope,sans-serif;color:#DDE6F4;-webkit-font-smoothing:antialiased">
+<div onMouseMove="{{ onStageMove }}" onMouseDown="{{ onStageMove }}" onMouseLeave="{{ onStageLeave }}" onContextMenu="{{ onCtx }}" style="position:absolute;left:{{ stX }}px;top:{{ stY }}px;width:1440px;height:900px;transform:scale({{ sc }});transform-origin:0 0;overflow:hidden;background:#060B14">
+
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 70% -10%,#10243F 0%,#091324 40%,#05080F 75%)"></div>
+  <div style="position:absolute;inset:-40px -240px -40px -40px;transform:{{ bd.par }};transition:transform 1200ms cubic-bezier(0.22,1,0.36,1)">
+    <div style="position:absolute;inset:0;opacity:.9;background-image:radial-gradient(1px 1px at 20px 30px,#EAF2FF 99%,transparent),radial-gradient(1px 1px at 140px 90px,#6E8CB5 99%,transparent),radial-gradient(1.5px 1.5px at 260px 160px,#BFD8FF 99%,transparent),radial-gradient(1px 1px at 330px 50px,#6E8CB5 99%,transparent),radial-gradient(1px 1px at 80px 220px,#EAF2FF 99%,transparent);background-size:380px 260px;animation:{{ bd.drift }}"></div>
+    <div style="position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 60px 120px,#BFD8FF 99%,transparent),radial-gradient(1px 1px at 400px 40px,#6E8CB5 99%,transparent),radial-gradient(2px 2px at 520px 300px,#EAF2FF 99%,transparent);background-size:610px 420px"></div>
+  </div>
+  <div style="position:absolute;width:1100px;height:700px;right:-260px;top:-360px;border-radius:50%;filter:blur(110px);background:{{ bd.tint }};opacity:{{ bd.tintOp }};transition:background-color 900ms cubic-bezier(0.22,1,0.36,1),opacity 900ms"></div>
+  <div style="position:absolute;left:50%;top:{{ bd.planetY }}px;width:3000px;height:3000px;margin-left:-1500px;border-radius:50%;background:radial-gradient(closest-side,#071120 96%,#0B1B33 99.2%,#3B8BFF 99.7%,transparent 100%);box-shadow:0 0 120px 10px rgba(59,139,255,.28),inset 0 40px 80px rgba(59,139,255,.18);transition:top 900ms cubic-bezier(0.22,1,0.36,1)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(4,7,13,.55))"></div>
+
+  <div style="position:absolute;inset:0;transform:{{ app.tr }};filter:{{ app.f }};opacity:{{ app.op }};transition:transform 650ms cubic-bezier(0.22,1,0.36,1),filter 650ms,opacity 650ms">
+
+    <sc-if value="{{ chrome }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;left:{{ osLeft }}px;right:44px;top:0;height:76px;display:flex;align-items:center;justify-content:space-between;z-index:5">
+        <img src="src/assets/branding/lockup-light.svg" alt="ezCORE" style="height:34px;margin-left:-6px;display:block">
+        <div style="display:flex;align-items:center;gap:22px;font:500 14px/1 Manrope">
+          <div style="display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:rgba(221,230,244,.05);box-shadow:inset 0 0 0 1px rgba(221,230,244,.12);color:#9AA8BC"><span class="ms" style="font-size:16px">lock</span>On this device</div>
+          <div style="display:flex;align-items:center;gap:8px;color:#9AA8BC"><span class="ms" style="font-size:20px;color:#DDE6F4">{{ inputIcon }}</span>{{ inputLabel }}</div>
+          <span style="font:600 16px/1 'Space Grotesk';color:#DDE6F4;letter-spacing:.02em">{{ clock }}</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showRail }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:104px;z-index:6;background:linear-gradient(90deg,rgba(6,11,20,.92),rgba(6,11,20,.72));border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;padding:96px 0 28px;gap:10px">
+        <sc-for list="{{ rail }}" as="r" hint-placeholder-count="5">
+          <div onMouseEnter="{{ r.enter }}" onClick="{{ r.click }}" style="width:80px;height:76px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;margin-top:{{ r.mt }}px;background:{{ r.bg }};color:{{ r.fg }};box-shadow:{{ r.sh }};transform:{{ r.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+            <span class="ms" style="font-size:26px;font-variation-settings:'FILL' {{ r.fill }}">{{ r.i }}</span>
+            <span style="font:600 12.5px/1 Manrope">{{ r.l }}</span>
+          </div>
+        </sc-for>
+        <div style="flex:1"></div>
+      </div>
+    </sc-if>
+
+    <div style="position:absolute;inset:0;opacity:{{ enter.op }};transform:{{ enter.tr }};transition:{{ enter.t }}">
+
+      <sc-if value="{{ is.library }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:104px;right:0;top:0;bottom:0">
+          <div style="position:absolute;left:48px;top:88px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:baseline;gap:14px"><span style="font:600 44px/1 'Space Grotesk';letter-spacing:-.03em;color:#fff">Library</span><span style="font:500 16px/1 Manrope;color:#9AA8BC">{{ lib.count }}</span></div>
+          </div>
+          <sc-if value="{{ lib.tools }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;right:44px;top:92px;display:flex;align-items:center;gap:12px">
+            <div onMouseEnter="{{ srch.enter }}" onClick="{{ srch.click }}" style="height:46px;width:240px;padding:0 10px 0 14px;border-radius:23px;display:flex;align-items:center;gap:10px;cursor:pointer;font:500 14px/1 Manrope;background:{{ srch.bg }};color:#9AA8BC;box-shadow:{{ srch.sh }};transform:{{ srch.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+              <span class="ms" style="font-size:20px;color:#DDE6F4">search</span><span style="flex:1">Find a game</span>
+              <span style="min-width:26px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:rgba(221,230,244,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);font:700 11px/1 'Space Grotesk';color:#DDE6F4">/</span>
+            </div>
+            <div style="display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(6,10,17,.55);box-shadow:inset 0 0 0 1px rgba(221,230,244,.12)">
+              <sc-for list="{{ looks }}" as="lk" hint-placeholder-count="5">
+                <div onMouseEnter="{{ lk.enter }}" onClick="{{ lk.click }}" title="{{ lk.l }}" style="height:38px;min-width:42px;padding:0 {{ lk.px }}px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:700 13.5px/1 Manrope;white-space:nowrap;background:{{ lk.bg }};color:{{ lk.fg }};box-shadow:{{ lk.sh }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <span class="ms" style="font-size:21px;font-variation-settings:'FILL' {{ lk.fill }}">{{ lk.i }}</span>
+                  <sc-if value="{{ lk.showL }}" hint-placeholder-val="{{ false }}"><span>{{ lk.l }}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <span style="min-width:30px;height:26px;padding:0 8px;border-radius:13px;display:grid;place-items:center;background:rgba(221,230,244,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);font:700 11px/1 'Space Grotesk';color:#DDE6F4">{{ gl.view }}</span>
+          </div>
+          </sc-if>
+          <div style="position:absolute;left:44px;right:44px;top:168px;display:flex;gap:8px;flex-wrap:nowrap;overflow:visible">
+            <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="8">
+              <div onMouseEnter="{{ ch.enter }}" onClick="{{ ch.click }}" style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;gap:8px;flex:none;cursor:pointer;font:600 14px/1 Manrope;background:{{ ch.bg }};color:{{ ch.fg }};box-shadow:{{ ch.sh }};transform:{{ ch.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                <span>{{ ch.l }}</span><span style="font-weight:500;opacity:.6">{{ ch.n }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ lib.empty }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:0;right:0;top:236px;height:420px;perspective:1600px">
+              <div style="position:absolute;left:50%;top:40px;display:flex;gap:28px;transform:translateX(-50%) rotateX(10deg);transform-origin:50% 100%">
+                <sc-for list="{{ ghosts }}" as="gh" hint-placeholder-count="5">
+                  <div style="width:150px;height:200px;border-radius:6px;border:1.5px dashed rgba(221,230,244,.16);background:rgba(221,230,244,.02);opacity:{{ gh.op }}"></div>
+                </sc-for>
+              </div>
+              <div style="position:absolute;left:12%;right:12%;top:248px;height:2px;background:linear-gradient(90deg,transparent,rgba(59,139,255,.7),transparent);box-shadow:0 0 24px rgba(59,139,255,.6)"></div>
+              <div style="position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+                <span style="font:600 32px/1.1 'Space Grotesk';letter-spacing:-.02em;color:#fff">Your shelf is empty</span>
+                <span style="font:500 17px/1.5 Manrope;color:#9AA8BC;max-width:560px;text-wrap:pretty">ezCORE ships no games. Point it at a folder of games you own and they’ll appear here, sorted by system.</span>
+              </div>
+            </div>
+            <div style="position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:12px">
+              <sc-for list="{{ emptyBtns }}" as="b" hint-placeholder-count="2">
+                <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:56px;padding:0 24px 0 18px;border-radius:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 17px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <span class="ms" style="font-size:22px">{{ b.i }}</span>{{ b.l }}
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.flow }}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute;left:0;right:0;top:236px;height:430px;perspective:1500px;perspective-origin:50% 40%">
+              <div style="position:absolute;left:50%;top:356px;width:520px;height:80px;margin-left:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,123,255,.38),transparent);filter:blur(8px);opacity:{{ lib.floorOp }};transition:opacity 200ms"></div>
+              <sc-for list="{{ flow }}" as="c" hint-placeholder-count="7">
+                <div onMouseEnter="{{ c.enter }}" onClick="{{ c.click }}" style="position:absolute;left:50%;top:20px;width:270px;height:360px;margin-left:-135px;border-radius:7px;cursor:pointer;z-index:{{ c.z }};opacity:{{ c.op }};transform:{{ c.tr }};box-shadow:{{ c.sh }};transition:{{ c.t }};-webkit-box-reflect:below 10px linear-gradient(transparent 74%,rgba(255,255,255,.14))">
+                  <dc-import name="Cover" g="{{ c.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import>
+                  <div style="position:absolute;inset:0;border-radius:7px;background:linear-gradient(90deg,rgba(6,11,20,{{ c.shadeL }}),rgba(6,11,20,{{ c.shadeR }}));transition:{{ c.t }};pointer-events:none"></div>
+                  <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;right:10px;bottom:10px;height:24px;padding:0 9px;border-radius:12px;display:flex;align-items:center;gap:5px;background:{{ c.badgeBg }};font:700 11px/1 Manrope;color:#fff">{{ c.badge }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.wall }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:0;right:0;top:226px;height:452px;perspective:1300px;perspective-origin:50% 45%;overflow:hidden">
+              <sc-for list="{{ wall }}" as="c" hint-placeholder-count="12">
+                <div onMouseEnter="{{ c.enter }}" onClick="{{ c.click }}" style="position:absolute;left:50%;top:{{ c.top }}px;width:156px;height:208px;margin-left:-78px;border-radius:7px;cursor:pointer;z-index:{{ c.z }};opacity:{{ c.op }};transform:{{ c.tr }};box-shadow:{{ c.sh }};transition:{{ c.t }}">
+                  <dc-import name="Cover" g="{{ c.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import>
+                  <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;right:8px;bottom:8px;height:20px;padding:0 7px;border-radius:10px;display:flex;align-items:center;background:{{ c.badgeBg }};font:700 10px/1 Manrope;color:#fff">{{ c.badge }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.shelf }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:0;right:0;top:226px;height:440px;overflow:hidden;perspective:1600px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6%,#000 88%,transparent)">
+              <div style="position:absolute;left:44px;right:0;top:0;transform:{{ shelfTr }};transform-origin:50% 0;transition:transform 650ms cubic-bezier(0.22,1,0.36,1)">
+                <sc-for list="{{ shelfRows }}" as="row" hint-placeholder-count="3">
+                  <div style="position:relative;height:{{ row.h }}px;opacity:{{ row.op }};transition:opacity 650ms cubic-bezier(0.22,1,0.36,1)">
+                    <div style="display:flex;align-items:baseline;gap:10px;height:34px"><span style="font:600 19px/1 'Space Grotesk';letter-spacing:-.01em;color:#fff">{{ row.title }}</span><span style="font:500 14px/1 Manrope;color:#9AA8BC">{{ row.sub }}</span></div>
+                    <div style="display:flex;gap:22px;align-items:flex-end;transform:{{ row.tx }};transition:transform 650ms cubic-bezier(0.22,1,0.36,1)">
+                      <sc-for list="{{ row.items }}" as="c" hint-placeholder-count="6">
+                        <div onMouseEnter="{{ c.enter }}" onClick="{{ c.click }}" style="position:relative;flex:none;width:{{ c.w }}px;height:{{ c.h }}px;border-radius:8px;cursor:pointer;box-shadow:{{ c.sh }};transform:{{ c.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                          <sc-if value="{{ c.wide }}" hint-placeholder-val="{{ false }}">
+                            <div style="position:absolute;inset:0;border-radius:8px;overflow:hidden;background:{{ c.shot }};box-shadow:inset 0 0 0 1px rgba(221,230,244,.14)">
+                              <div style="position:absolute;inset:0;display:grid;place-items:center;font:500 11px/1 ui-monospace,Menlo,monospace;color:rgba(221,230,244,.55);letter-spacing:.06em">SNAPSHOT FRAME</div>
+                              <div style="position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,transparent,rgba(6,11,20,.92));display:flex;flex-direction:column;gap:6px">
+                                <span style="font:600 19px/1.05 'Space Grotesk';color:#fff">{{ c.title }}</span>
+                                <span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ c.sub }}</span>
+                              </div>
+                            </div>
+                          </sc-if>
+                          <sc-if value="{{ c.tall }}" hint-placeholder-val="{{ true }}">
+                            <dc-import name="Cover" g="{{ c.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import>
+                          </sc-if>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="position:absolute;left:-44px;right:0;bottom:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(59,139,255,.55) 20%,rgba(59,139,255,.55) 70%,transparent);box-shadow:0 0 18px rgba(59,139,255,.5)"></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.boot }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:0;right:0;top:256px;display:flex;justify-content:center;align-items:center;gap:26px">
+              <sc-for list="{{ skel }}" as="k" hint-placeholder-count="5"><div style="width:{{ k.w }}px;height:{{ k.h }}px;flex:none;border-radius:7px;background:linear-gradient(100deg,rgba(221,230,244,.035) 30%,rgba(221,230,244,.11) 50%,rgba(221,230,244,.035) 70%);background-size:300% 100%;animation:{{ k.anim }};box-shadow:inset 0 0 0 1px rgba(221,230,244,.08)"></div></sc-for>
+            </div>
+            <div style="position:absolute;left:0;right:0;top:640px;text-align:center;font:600 14px/1 Manrope;color:#9AA8BC">Reading your collection…</div>
+            <div style="position:absolute;left:44px;right:44px;top:686px;height:132px;border-radius:20px;background:rgba(15,24,37,.6);box-shadow:inset 0 0 0 1px rgba(221,230,244,.1);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 32px">
+              <div style="width:120px;height:14px;border-radius:7px;background:rgba(221,230,244,.08)"></div><div style="width:320px;height:26px;border-radius:8px;background:rgba(221,230,244,.1)"></div><div style="width:220px;height:12px;border-radius:6px;background:rgba(221,230,244,.07)"></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.grid }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:44px;right:44px;top:224px;height:454px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 5%,#000 90%,transparent)">
+              <div style="display:grid;grid-template-columns:repeat(8,132px);justify-content:space-between;row-gap:24px;padding:20px 8px;transform:{{ gridTr }};transition:transform 650ms cubic-bezier(0.22,1,0.36,1)">
+                <sc-for list="{{ grid }}" as="c" hint-placeholder-count="16">
+                  <div onMouseEnter="{{ c.enter }}" onClick="{{ c.click }}" style="position:relative;width:132px;height:176px;border-radius:6px;cursor:pointer;opacity:{{ c.op }};box-shadow:{{ c.sh }};transform:{{ c.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                    <dc-import name="Cover" g="{{ c.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import>
+                    <sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:6px;bottom:6px;height:20px;padding:0 7px;border-radius:10px;display:flex;align-items:center;background:{{ c.badgeBg }};font:700 10px/1 Manrope;color:#fff">{{ c.badge }}</div></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.list }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:44px;right:44px;top:226px;display:grid;grid-template-columns:56px minmax(0,1fr) 220px 150px 110px 110px 100px;gap:16px;padding:0 18px;height:28px;align-items:center;font:700 12px/1 Manrope;letter-spacing:.08em;text-transform:uppercase;color:#687384">
+              <span></span><span>Title</span><span>System</span><span>Last played</span><span>Played</span><span>Snapshots</span><span>Size</span>
+            </div>
+            <div style="position:absolute;left:44px;right:44px;top:258px;height:418px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent)">
+              <div style="display:flex;flex-direction:column;gap:6px;padding:6px 4px;transform:{{ listTr }};transition:transform 650ms cubic-bezier(0.22,1,0.36,1)">
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+                  <div onMouseEnter="{{ r.enter }}" onClick="{{ r.click }}" style="height:64px;flex:none;border-radius:12px;display:grid;grid-template-columns:56px minmax(0,1fr) 220px 150px 110px 110px 100px;gap:16px;align-items:center;padding:0 14px;cursor:pointer;background:{{ r.bg }};box-shadow:{{ r.sh }};font:500 14px/1 Manrope;color:#9AA8BC;transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                    <div style="position:relative;width:38px;height:50px;border-radius:4px;overflow:hidden"><dc-import name="Cover" g="{{ r.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import></div>
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0"><span style="font:700 16px/1.1 Manrope;color:{{ r.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.t }}</span><sc-if value="{{ r.fav }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:16px;color:#4DA3FF;font-variation-settings:'FILL' 1">favorite</span></sc-if><sc-if value="{{ r.badge }}" hint-placeholder-val="{{ false }}"><span style="height:20px;padding:0 7px;border-radius:10px;display:flex;align-items:center;font:700 10.5px/1 Manrope;color:{{ r.badgeC }};box-shadow:inset 0 0 0 1px {{ r.badgeC }}">{{ r.badge }}</span></sc-if></div>
+                    <span>{{ r.sys }}</span><span>{{ r.last }}</span><span>{{ r.pt }}</span><span>{{ r.sn }}</span><span>{{ r.size }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lib.hasDock }}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute;left:44px;right:44px;top:686px;height:132px;border-radius:20px;background:linear-gradient(135deg,rgba(27,36,48,.95),rgba(11,17,27,.95) 70%);box-shadow:inset 0 0 0 1px rgba(221,230,244,.17),inset 0 1px 0 rgba(255,255,255,.04),0 18px 42px rgba(0,0,0,.48);display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 32px;gap:24px">
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+                <div style="display:flex;align-items:center;gap:10px;font:500 13px/1 Manrope;color:#9AA8BC">
+                  <span style="height:26px;padding:0 10px;border-radius:7px;display:flex;align-items:center;background:rgba(0,123,255,.1);box-shadow:inset 0 0 0 1px rgba(0,123,255,.22);font:600 12px/1 'Space Grotesk';letter-spacing:.1em;color:#A8CEFF">{{ dock.sys }}</span>
+                  <span>{{ dock.meta }}</span>
+                </div>
+                <span style="font:600 32px/1 'Space Grotesk';letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dock.title }}</span>
+                <span style="font:500 14px/1 Manrope;color:#9AA8BC">{{ dock.line }}</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;flex:none">
+                <sc-for list="{{ dockBtns }}" as="b" hint-placeholder-count="4">
+                  <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:56px;min-width:56px;padding:0 {{ b.px }}px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:700 16px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                    <sc-if value="{{ b.hasG }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);font:700 11px/1 'Space Grotesk'">{{ b.glyph }}</span></sc-if>
+                    <span class="ms" style="font-size:22px;font-variation-settings:'FILL' {{ b.fill }}">{{ b.i }}</span>
+                    <sc-if value="{{ b.l }}" hint-placeholder-val="{{ true }}"><span>{{ b.l }}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.detail }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;right:0;top:0;bottom:0">
+          <div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 22% 40%,{{ dt.tint }},transparent 70%);opacity:.32"></div>
+          <div onMouseMove="{{ dt.tiltMove }}" onMouseLeave="{{ dt.tiltLeave }}" style="position:absolute;left:150px;top:150px;width:360px;height:480px;perspective:1100px">
+            <div style="position:absolute;inset:0;border-radius:8px;transform:{{ dt.coverTr }};box-shadow:-30px 50px 90px -24px rgba(0,0,0,.9);transition:transform 650ms cubic-bezier(0.22,1,0.36,1);transform-style:preserve-3d">
+              <dc-import name="Cover" g="{{ dt.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import>
+              <div style="position:absolute;inset:0;border-radius:8px;background:{{ dt.glare }};pointer-events:none;mix-blend-mode:screen"></div>
+            </div>
+            <div style="position:absolute;left:30px;right:30px;bottom:-40px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)"></div>
+          </div>
+          <div style="position:absolute;left:600px;right:60px;top:120px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:center;gap:10px;font:600 14px/1 Manrope;color:#9AA8BC"><span class="ms" style="font-size:18px">arrow_back</span>Library<span style="opacity:.4">/</span><span style="color:#DDE6F4">{{ dt.t }}</span></div>
+            <div style="display:flex;gap:8px;margin-top:22px">
+              <span style="height:28px;padding:0 11px;border-radius:7px;display:flex;align-items:center;background:rgba(0,123,255,.1);box-shadow:inset 0 0 0 1px rgba(0,123,255,.22);font:600 12px/1 'Space Grotesk';letter-spacing:.1em;color:#A8CEFF">{{ dt.sys }}</span>
+              <span style="height:28px;padding:0 11px;border-radius:7px;display:flex;align-items:center;box-shadow:inset 0 0 0 1px rgba(221,230,244,.14);font:600 12px/1 Manrope;color:#9AA8BC">{{ dt.y }}</span>
+              <span style="height:28px;padding:0 11px;border-radius:7px;display:flex;align-items:center;box-shadow:inset 0 0 0 1px rgba(221,230,244,.14);font:600 12px/1 Manrope;color:#9AA8BC">{{ dt.size }}</span>
+            </div>
+            <span style="font:700 76px/0.95 'Space Grotesk';letter-spacing:-.035em;color:#fff;text-wrap:balance">{{ dt.t }}</span>
+            <div style="display:flex;gap:0;margin-top:8px;border-radius:14px;background:rgba(6,10,17,.4);box-shadow:inset 0 0 0 1px rgba(221,230,244,.12);width:max-content">
+              <sc-for list="{{ dt.stats }}" as="st" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;gap:7px;padding:16px 24px;border-left:1px solid rgba(221,230,244,.08)">
+                  <span style="font:600 12px/1 Manrope;letter-spacing:.08em;text-transform:uppercase;color:#9AA8BC">{{ st.l }}</span>
+                  <span style="font:600 19px/1 'Space Grotesk';color:{{ st.c }}">{{ st.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <sc-for list="{{ dt.btns }}" as="b" hint-placeholder-count="4">
+                <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:56px;min-width:56px;padding:0 {{ b.px }}px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:700 16px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <sc-if value="{{ b.hasG }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);font:700 11px/1 'Space Grotesk'">{{ b.glyph }}</span></sc-if>
+                  <span class="ms" style="font-size:22px;font-variation-settings:'FILL' {{ b.fill }}">{{ b.i }}</span>
+                  <sc-if value="{{ b.l }}" hint-placeholder-val="{{ true }}"><span>{{ b.l }}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:22px;max-width:760px"><span style="font:600 19px/1 'Space Grotesk';color:#fff">Snapshots</span><span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ dt.snapNote }}</span></div>
+            <div style="display:flex;gap:16px">
+              <sc-for list="{{ dt.snaps }}" as="sn" hint-placeholder-count="4">
+                <div onMouseEnter="{{ sn.enter }}" onClick="{{ sn.click }}" style="width:178px;display:flex;flex-direction:column;gap:10px;cursor:pointer">
+                  <div style="height:110px;border-radius:10px;position:relative;overflow:hidden;background:{{ sn.bg }};box-shadow:{{ sn.sh }};transform:{{ sn.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                    <sc-if value="{{ sn.tag }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:8px;top:8px;height:22px;padding:0 8px;border-radius:11px;display:flex;align-items:center;gap:4px;background:rgba(6,11,20,.75);font:700 11px/1 Manrope;color:{{ sn.tagC }}">{{ sn.tag }}</span></sc-if>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px"><span style="font:700 15px/1 Manrope;color:#DDE6F4">{{ sn.l }}</span><span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ sn.t }}</span></div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ dt.noSnaps }}" hint-placeholder-val="{{ false }}">
+                <div style="height:110px;width:560px;border-radius:10px;border:1.5px dashed rgba(221,230,244,.14);display:flex;align-items:center;padding:0 24px;font:500 15px/1.5 Manrope;color:#9AA8BC">No snapshots yet. ezCORE takes one automatically every time you stop playing.</div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.systems }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:104px;right:0;top:0;bottom:0">
+          <div style="position:absolute;left:48px;top:88px;display:flex;flex-direction:column;gap:8px">
+            <span style="font:600 44px/1 'Space Grotesk';letter-spacing:-.03em;color:#fff">Systems</span>
+          </div>
+          <div style="position:absolute;left:44px;top:168px;display:flex;gap:8px">
+            <sc-for list="{{ sy.tabs }}" as="ch" hint-placeholder-count="2">
+              <div onMouseEnter="{{ ch.enter }}" onClick="{{ ch.click }}" style="height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;gap:8px;cursor:pointer;font:600 14px/1 Manrope;background:{{ ch.bg }};color:{{ ch.fg }};box-shadow:{{ ch.sh }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">{{ ch.l }}<span style="font-weight:500;opacity:.6">{{ ch.n }}</span></div>
+            </sc-for>
+          </div>
+          <div style="position:absolute;left:44px;width:830px;top:228px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{ sy.cards }}" as="cd" hint-placeholder-count="8">
+              <div onMouseEnter="{{ cd.enter }}" onClick="{{ cd.click }}" style="height:236px;border-radius:20px;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#1B2A3D,#0C1522 65%);box-shadow:{{ cd.sh }};transform:{{ cd.tr }};animation:{{ cd.anim }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                <div style="position:absolute;left:14px;right:14px;top:14px;height:118px;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(221,230,244,.05) 0 6px,transparent 6px 12px);box-shadow:inset 0 0 0 1px rgba(221,230,244,.08);display:grid;place-items:center;font:500 10.5px/1.4 ui-monospace,Menlo,monospace;color:rgba(154,168,188,.75);text-align:center"><span>CONSOLE ART<br>{{ cd.art }}.webp</span></div>
+                <sc-if value="{{ cd.check }}" hint-placeholder-val="{{ false }}"><span class="ms" style="position:absolute;right:20px;top:20px;font-size:22px;color:#7DE89A;font-variation-settings:'FILL' 1">check_circle</span></sc-if>
+                <div style="position:absolute;left:18px;right:18px;top:146px;display:flex;flex-direction:column;gap:7px">
+                  <span style="font:700 16px/1.15 Manrope;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cd.n }}</span>
+                  <span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ cd.c }}</span>
+                  <span style="font:600 13px/1 Manrope;color:{{ cd.stC }}">{{ cd.st }}</span>
+                </div>
+                <div style="position:absolute;left:0;bottom:0;height:4px;width:{{ cd.prog }}%;background:linear-gradient(90deg,#0065ED,#4DA3FF);box-shadow:0 0 12px #007BFF;transition:width 200ms linear"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="position:absolute;right:44px;top:88px;width:380px;bottom:84px;border-radius:20px;background:linear-gradient(135deg,rgba(27,36,48,.95),rgba(11,17,27,.95) 70%);box-shadow:inset 0 0 0 1px rgba(221,230,244,.17),0 18px 42px rgba(0,0,0,.48);padding:24px;display:flex;flex-direction:column;gap:14px">
+            <div style="height:170px;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(221,230,244,.05) 0 6px,transparent 6px 12px);box-shadow:inset 0 0 0 1px rgba(221,230,244,.08);display:grid;place-items:center;font:500 11px/1.4 ui-monospace,Menlo,monospace;color:rgba(154,168,188,.75);text-align:center"><span>CONSOLE ART<br>{{ sy.p.art }}.webp</span></div>
+            <span style="font:600 26px/1.1 'Space Grotesk';letter-spacing:-.02em;color:#fff">{{ sy.p.n }}</span>
+            <div style="display:flex;align-items:center;gap:10px;font:500 14px/1 Manrope;color:#9AA8BC"><span>{{ sy.p.c }} {{ sy.p.v }}</span><span style="height:24px;padding:0 9px;border-radius:7px;display:flex;align-items:center;box-shadow:inset 0 0 0 1px rgba(125,232,154,.4);font:600 12px/1 Manrope;color:#7DE89A">Verified</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+              <sc-for list="{{ sy.btns }}" as="b" hint-placeholder-count="2">
+                <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:700 15px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)"><span class="ms" style="font-size:20px">{{ b.i }}</span>{{ b.l }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;border-top:1px solid rgba(221,230,244,.1);margin-top:6px">
+              <sc-for list="{{ sy.p.facts }}" as="fa" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid rgba(221,230,244,.06);font:500 13.5px/1.45 Manrope"><span style="color:#9AA8BC">{{ fa.l }}</span><span style="color:{{ fa.c }}">{{ fa.v }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.import }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:104px;right:0;top:0;bottom:0">
+          <div style="position:absolute;left:48px;top:88px;display:flex;flex-direction:column;gap:8px">
+            <span style="font:500 13px/1 'Space Grotesk';letter-spacing:.3em;color:#9AA8BC">{{ im.eyebrow }}</span>
+            <span style="font:600 44px/1 'Space Grotesk';letter-spacing:-.03em;color:#fff">{{ im.title }}</span>
+          </div>
+          <div style="position:absolute;right:48px;top:104px;display:flex;gap:8px">
+            <sc-for list="{{ im.steps }}" as="st" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:16px;font:600 13px/1 Manrope;background:{{ st.bg }};color:{{ st.fg }};box-shadow:inset 0 0 0 1px rgba(221,230,244,.12)"><span style="font:700 12px/1 'Space Grotesk'">{{ st.n }}</span>{{ st.l }}</div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ im.isSource }}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute;left:44px;width:760px;top:184px;display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ im.sources }}" as="o" hint-placeholder-count="3">
+                <div onMouseEnter="{{ o.enter }}" onClick="{{ o.click }}" style="height:92px;border-radius:18px;display:flex;align-items:center;gap:20px;padding:0 24px;cursor:pointer;background:{{ o.bg }};box-shadow:{{ o.sh }};transform:{{ o.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <span style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(0,123,255,.12);color:#4DA3FF"><span class="ms" style="font-size:28px">{{ o.i }}</span></span>
+                  <div style="display:flex;flex-direction:column;gap:7px;flex:1"><span style="font:700 18px/1 Manrope;color:#fff">{{ o.l }}</span><span style="font:500 14px/1 Manrope;color:#9AA8BC">{{ o.d }}</span></div>
+                  <span class="ms" style="font-size:24px;color:#9AA8BC">chevron_right</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="position:absolute;right:48px;width:440px;top:184px;padding:28px;border-radius:20px;background:rgba(6,10,17,.45);box-shadow:inset 0 0 0 1px rgba(221,230,244,.12);display:flex;flex-direction:column;gap:14px">
+              <span class="ms" style="font-size:30px;color:#4DA3FF">shield_lock</span>
+              <span style="font:600 20px/1.2 'Space Grotesk';color:#fff">Reads files on this device. Nothing leaves it.</span>
+              <span style="font:500 15px/1.6 Manrope;color:#9AA8BC">ezCORE ships no games, BIOS files or keys. Add the ones you own. Scanning matches files by their contents, so names and folders don’t matter.</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ im.isScan }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:44px;top:190px;width:440px;height:440px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(59,139,255,.25);display:grid;place-items:center">
+              <div style="position:absolute;inset:60px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(59,139,255,.18)"></div>
+              <div style="position:absolute;inset:130px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(59,139,255,.14)"></div>
+              <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 300deg,rgba(0,123,255,.05) 300deg,rgba(0,123,255,.5) 360deg);animation:{{ im.spin }}"></div>
+              <sc-for list="{{ im.blips }}" as="bl" hint-placeholder-count="6">
+                <div style="position:absolute;left:{{ bl.x }}px;top:{{ bl.y }}px;width:10px;height:10px;border-radius:50%;background:{{ bl.c }};box-shadow:0 0 14px {{ bl.c }};animation:ez-rise 400ms cubic-bezier(0.22,1,0.36,1) both"></div>
+              </sc-for>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;position:relative"><span style="font:700 72px/1 'Space Grotesk';letter-spacing:-.04em;color:#fff">{{ im.found }}</span><span style="font:600 14px/1 Manrope;color:#9AA8BC">games found</span></div>
+            </div>
+            <div style="position:absolute;left:560px;right:48px;top:200px;display:flex;flex-direction:column;gap:18px">
+              <div style="display:flex;justify-content:space-between;font:600 15px/1 Manrope"><span>Scanning ~/Games</span><span style="color:#9AA8BC">{{ im.pct }}%</span></div>
+              <div style="height:6px;border-radius:3px;background:rgba(221,230,244,.08);overflow:hidden"><div style="height:100%;width:{{ im.pct }}%;background:linear-gradient(90deg,#0065ED,#4DA3FF);box-shadow:0 0 14px #007BFF;transition:width 160ms linear"></div></div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font:500 13px/1.3 ui-monospace,Menlo,monospace;color:#9AA8BC">
+                <sc-for list="{{ im.files }}" as="fl" hint-placeholder-count="6">
+                  <div style="display:flex;justify-content:space-between;gap:20px;opacity:{{ fl.op }}"><span>{{ fl.p }}</span><span style="color:{{ fl.c }}">{{ fl.s }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ im.isReview }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:44px;width:820px;top:184px;display:flex;flex-direction:column;border-radius:20px;background:rgba(6,10,17,.45);box-shadow:inset 0 0 0 1px rgba(221,230,244,.12);overflow:hidden">
+              <sc-for list="{{ im.results }}" as="rs" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid rgba(221,230,244,.07)">
+                  <span style="width:46px;height:60px;border-radius:5px;background:{{ rs.block }}"></span>
+                  <div style="display:flex;flex-direction:column;gap:6px"><span style="font:700 16px/1 Manrope;color:#fff">{{ rs.t }}</span><span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ rs.d }}</span></div>
+                  <span style="height:28px;padding:0 11px;border-radius:14px;display:flex;align-items:center;gap:6px;font:700 12px/1 Manrope;color:{{ rs.c }};box-shadow:inset 0 0 0 1px {{ rs.c }}"><span class="ms" style="font-size:16px">{{ rs.i }}</span>{{ rs.s }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="position:absolute;right:48px;width:440px;top:184px;display:flex;flex-direction:column;gap:12px">
+              <span style="font:700 64px/1 'Space Grotesk';letter-spacing:-.04em;color:#fff">3 new</span>
+              <span style="font:500 16px/1.55 Manrope;color:#9AA8BC;margin-bottom:12px">Ready to add. One file was already in your collection and one needs a system you haven’t installed. Nothing has been copied or moved.</span>
+              <sc-for list="{{ im.btns }}" as="b" hint-placeholder-count="2">
+                <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:700 16px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <sc-if value="{{ b.hasG }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.2);font:700 11px/1 'Space Grotesk'">{{ b.glyph }}</span></sc-if>{{ b.l }}
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.capsule }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:104px;right:0;top:0;bottom:0">
+          <div style="position:absolute;left:48px;top:88px;display:flex;flex-direction:column;gap:8px">
+            <span style="font:600 44px/1 'Space Grotesk';letter-spacing:-.03em;color:#fff">Capsule</span>
+          </div>
+          <div style="position:absolute;right:48px;top:100px;width:320px;display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;justify-content:space-between;font:600 13px/1 Manrope"><span>Local vault</span><span style="color:#9AA8BC">{{ cp.size }}</span></div>
+            <div style="height:6px;border-radius:3px;background:rgba(221,230,244,.08);overflow:hidden"><div style="height:100%;width:22%;background:#007BFF"></div></div>
+            <span style="font:500 12.5px/1 Manrope;color:#9AA8BC">Kept on this device only</span>
+          </div>
+          <div style="position:absolute;left:44px;right:0;top:184px;bottom:70px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent)">
+            <div style="display:flex;flex-direction:column;gap:18px;padding-top:14px;transform:{{ cp.ty }};transition:transform 650ms cubic-bezier(0.22,1,0.36,1)">
+              <sc-for list="{{ cp.rows }}" as="row" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center;height:150px;opacity:{{ row.op }};transition:opacity 650ms">
+                  <div style="display:flex;gap:14px;align-items:center">
+                    <div style="position:relative;width:66px;height:88px;flex:none;border-radius:5px;overflow:hidden"><dc-import name="Cover" g="{{ row.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import></div>
+                    <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font:600 17px/1.1 'Space Grotesk';color:#fff">{{ row.t }}</span><span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ row.n }}</span></div>
+                  </div>
+                  <div style="position:relative;height:150px">
+                    <div style="position:absolute;left:0;right:0;top:118px;height:1px;background:linear-gradient(90deg,rgba(59,139,255,.6),rgba(59,139,255,.1))"></div>
+                    <div style="position:absolute;left:0;top:0;display:flex;gap:22px">
+                      <sc-for list="{{ row.snaps }}" as="sn" hint-placeholder-count="3">
+                        <div onMouseEnter="{{ sn.enter }}" onClick="{{ sn.click }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;cursor:pointer;opacity:{{ sn.op }};transform:{{ sn.dtr }};transition:all 320ms cubic-bezier(0.22,1,0.36,1)">
+                          <div style="width:168px;height:96px;border-radius:9px;position:relative;overflow:hidden;background:{{ sn.bg }};box-shadow:{{ sn.sh }};transform:{{ sn.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                            <sc-if value="{{ sn.tag }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:7px;top:7px;height:20px;padding:0 7px;border-radius:10px;display:flex;align-items:center;background:rgba(6,11,20,.78);font:700 10.5px/1 Manrope;color:{{ sn.tagC }}">{{ sn.tag }}</span></sc-if>
+                          </div>
+                          <div style="width:9px;height:9px;border-radius:50%;margin:10px 0 0 4px;background:{{ sn.dot }};box-shadow:0 0 10px {{ sn.dot }}"></div>
+                          <span style="font:600 12.5px/1 Manrope;color:#9AA8BC;margin-top:8px">{{ sn.t }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.settings }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:104px;right:0;top:0;bottom:0">
+          <div style="position:absolute;left:48px;top:88px;display:flex;flex-direction:column;gap:8px">
+            <span style="font:500 13px/1 'Space Grotesk';letter-spacing:.3em;color:#9AA8BC">STORED ON THIS DEVICE</span>
+            <span style="font:600 44px/1 'Space Grotesk';letter-spacing:-.03em;color:#fff">Settings</span>
+          </div>
+          <div style="position:absolute;left:44px;top:184px;width:240px;display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{ se.tabs }}" as="t" hint-placeholder-count="6">
+              <div onMouseEnter="{{ t.enter }}" onClick="{{ t.click }}" style="height:52px;border-radius:12px;display:flex;align-items:center;gap:14px;padding:0 16px;cursor:pointer;font:600 16px/1 Manrope;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)"><span class="ms" style="font-size:22px">{{ t.i }}</span>{{ t.l }}</div>
+            </sc-for>
+          </div>
+          <div style="position:absolute;left:320px;right:48px;top:184px;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ se.opts }}" as="o" hint-placeholder-count="5">
+              <div onMouseEnter="{{ o.enter }}" onClick="{{ o.click }}" style="min-height:84px;border-radius:16px;display:flex;align-items:center;gap:24px;padding:16px 24px;cursor:pointer;background:{{ o.bg }};box-shadow:{{ o.sh }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                <div style="display:flex;flex-direction:column;gap:7px;flex:1;min-width:0"><span style="font:700 17px/1.1 Manrope;color:#fff">{{ o.l }}</span><span style="font:500 14px/1.45 Manrope;color:#9AA8BC;text-wrap:pretty">{{ o.d }}</span></div>
+                <sc-if value="{{ o.isToggle }}" hint-placeholder-val="{{ true }}">
+                  <div style="width:56px;height:32px;border-radius:16px;position:relative;flex:none;background:{{ o.tBg }};box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background-color 200ms">
+                    <div style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:{{ o.kBg }};transform:{{ o.kTr }};box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform 200ms cubic-bezier(0.22,1,0.36,1)"></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ o.isValue }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:10px;flex:none;font:700 15px/1 Manrope;color:{{ o.vC }}"><sc-if value="{{ o.listening }}" hint-placeholder-val="{{ false }}"><span style="width:10px;height:10px;border-radius:50%;background:#007BFF;animation:ez-pulse 900ms ease-in-out infinite"></span></sc-if><span style="min-width:44px;height:32px;padding:0 12px;border-radius:16px;display:grid;place-items:center;background:rgba(221,230,244,.07);box-shadow:inset 0 0 0 1px rgba(221,230,244,.15)">{{ o.v }}</span></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.cheats }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:104px;right:0;top:0;bottom:0">
+          <div style="position:absolute;left:48px;top:88px;display:flex;flex-direction:column;gap:8px">
+            <span style="font:500 13px/1 'Space Grotesk';letter-spacing:.3em;color:#9AA8BC">CHEATS · {{ ct.sysU }}</span>
+            <span style="font:600 44px/1 'Space Grotesk';letter-spacing:-.03em;color:#fff">{{ ct.t }}</span>
+          </div>
+          <div style="position:absolute;left:44px;width:720px;top:184px;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ ct.list }}" as="o" hint-placeholder-count="4">
+              <div onMouseEnter="{{ o.enter }}" onClick="{{ o.click }}" style="height:80px;border-radius:16px;display:flex;align-items:center;gap:20px;padding:0 24px;cursor:pointer;background:{{ o.bg }};box-shadow:{{ o.sh }};animation:{{ o.anim }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                <div style="display:flex;flex-direction:column;gap:7px;flex:1"><span style="font:700 17px/1 Manrope;color:#fff">{{ o.n }}</span><span style="font:500 13.5px/1 Manrope;color:{{ o.dC }}">{{ o.d }}</span></div>
+                <div style="width:56px;height:32px;border-radius:16px;position:relative;flex:none;background:{{ o.tBg }};box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);opacity:{{ o.tOp }};transition:background-color 200ms">
+                  <div style="position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:{{ o.kBg }};transform:{{ o.kTr }};box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform 200ms cubic-bezier(0.22,1,0.36,1)"></div>
+                </div>
+              </div>
+            </sc-for>
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <sc-for list="{{ ct.btns }}" as="b" hint-placeholder-count="3">
+                <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:52px;padding:0 20px;border-radius:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 15px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)"><span class="ms" style="font-size:20px">{{ b.i }}</span>{{ b.l }}</div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="position:absolute;right:48px;width:440px;top:184px;padding:24px;border-radius:20px;background:rgba(6,10,17,.5);box-shadow:inset 0 0 0 1px rgba(221,230,244,.12);display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;font:600 13px/1 Manrope;color:#9AA8BC"><span>{{ ct.fmt }}</span><span>{{ ct.lines }}</span></div>
+            <div style="font:500 17px/1.8 ui-monospace,Menlo,monospace;color:#DDE6F4;white-space:pre">{{ ct.code }}</div>
+            <sc-if value="{{ ct.err }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:12px;background:rgba(255,107,94,.08);box-shadow:inset 0 0 0 1px rgba(255,107,94,.3);font:600 14px/1.45 Manrope;color:#FF8A80"><span class="ms" style="font-size:20px">error</span>{{ ct.err }}</div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.onboard }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center">
+          <sc-if value="{{ ob.s0 }}" hint-placeholder-val="{{ true }}">
+            <div style="position:relative;width:420px;height:176px;overflow:hidden">
+              <img src="src/assets/branding/mark-white.svg" alt="ezCORE mark" style="width:420px;display:block">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(125,185,255,.55) 50%,transparent 60%);mix-blend-mode:screen;animation:{{ ob.sweep }}"></div>
+            </div>
+            <img src="src/assets/branding/wordmark-light.svg" alt="ez CORE" style="height:46px;display:block;margin-top:-6px">
+          </sc-if>
+          <sc-if value="{{ ob.s1 }}" hint-placeholder-val="{{ false }}">
+            <div style="width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(0,123,255,.25),transparent);box-shadow:inset 0 0 0 1px rgba(0,123,255,.4)"><span class="ms" style="font-size:64px;color:#DDE6F4;font-variation-settings:'FILL' 1">{{ inputIcon }}</span></div>
+            <span style="font:600 48px/1.05 'Space Grotesk';letter-spacing:-.03em;color:#fff">{{ ob.h1 }}</span>
+            <span style="font:500 18px/1.55 Manrope;color:#9AA8BC;max-width:620px">Everything in ezCORE works from here. A mouse, keyboard or touch screen works too, whenever you reach for one.</span>
+          </sc-if>
+          <sc-if value="{{ ob.s2 }}" hint-placeholder-val="{{ false }}">
+            <span style="font:600 48px/1.05 'Space Grotesk';letter-spacing:-.03em;color:#fff">Pick a look for your collection</span>
+            <span style="font:500 18px/1.55 Manrope;color:#9AA8BC;max-width:640px">Same games, five ways to browse them. Switch any time with the {{ gl.view }} button or in Settings.</span>
+            <div style="display:flex;gap:16px;margin-top:8px">
+              <sc-for list="{{ ob.looks }}" as="lk" hint-placeholder-count="5">
+                <div onMouseEnter="{{ lk.enter }}" onClick="{{ lk.click }}" style="width:200px;padding:16px;border-radius:18px;display:flex;flex-direction:column;gap:14px;cursor:pointer;text-align:left;background:{{ lk.bg }};box-shadow:{{ lk.sh }};transform:{{ lk.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <div style="position:relative;height:100px;border-radius:10px;background:rgba(6,10,17,.6);perspective:320px;overflow:hidden">
+                    <sc-for list="{{ lk.cells }}" as="c" hint-placeholder-count="6"><div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.h }}px;border-radius:{{ c.r }}px;background:{{ c.bg }};transform:{{ c.tr }};transition:background-color 200ms"></div></sc-for>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;justify-content:space-between;height:20px"><span style="font:700 17px/1 Manrope;color:#fff">{{ lk.l }}</span><sc-if value="{{ lk.act }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:20px;color:#4DA3FF;font-variation-settings:'FILL' 1">check_circle</span></sc-if></div><span style="font:500 13.5px/1.4 Manrope;color:#9AA8BC">{{ lk.d }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ob.s3 }}" hint-placeholder-val="{{ false }}">
+            <span style="font:600 48px/1.05 'Space Grotesk';letter-spacing:-.03em;color:#fff">Where are your games?</span>
+            <span style="font:500 18px/1.55 Manrope;color:#9AA8BC;max-width:640px">Pick one folder and ezCORE keeps an eye on it. No account, no internet, nothing leaves this device.</span>
+          </sc-if>
+          <div style="display:flex;gap:12px;margin-top:16px">
+            <sc-for list="{{ ob.btns }}" as="b" hint-placeholder-count="1">
+              <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:58px;padding:0 26px 0 20px;border-radius:12px;display:flex;align-items:center;gap:12px;cursor:pointer;font:700 17px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                <sc-if value="{{ b.hasG }}" hint-placeholder-val="{{ false }}"><span style="min-width:26px;height:26px;padding:0 7px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.2);font:700 12px/1 'Space Grotesk'">{{ b.glyph }}</span></sc-if>{{ b.l }}
+              </div>
+            </sc-for>
+          </div>
+          <div style="position:absolute;bottom:64px;display:flex;gap:8px">
+            <sc-for list="{{ ob.dots }}" as="d" hint-placeholder-count="3"><div style="height:6px;width:{{ d.w }}px;border-radius:3px;background:{{ d.c }};transition:all 650ms cubic-bezier(0.22,1,0.36,1)"></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ is.player }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:#000;z-index:10">
+      <div style="position:absolute;inset:-80px;background:{{ pl.shot }};filter:blur(70px) saturate(1.3);opacity:{{ pl.ambOp }};transition:opacity 650ms"></div>
+      <div style="position:absolute;left:120px;top:0;width:1200px;height:900px;overflow:hidden;background:{{ pl.shot }};transform:{{ pl.fTr }};border-radius:{{ pl.fR }}px;box-shadow:{{ pl.fSh }};transition:transform 520ms cubic-bezier(0.22,1,0.36,1),border-radius 520ms,box-shadow 520ms">
+        <div style="position:absolute;inset:0;display:grid;place-items:center;font:500 14px/1.7 ui-monospace,Menlo,monospace;color:rgba(221,230,244,.6);text-align:center;letter-spacing:.04em"><span>GAME FRAMEBUFFER<br>{{ pl.res }}</span></div>
+        <div style="position:absolute;inset:0;background:#fff;opacity:{{ pl.flash }};transition:{{ pl.flashT }};pointer-events:none"></div>
+      </div>
+      <div style="position:absolute;left:28px;top:24px;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:12px;background:rgba(6,11,20,.72);backdrop-filter:blur(10px);font:600 14px/1 Manrope;opacity:{{ pl.hudOp }};transition:opacity 650ms cubic-bezier(0.22,1,0.36,1)">
+        <span style="min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:rgba(221,230,244,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);font:700 11px/1 'Space Grotesk'">{{ gl.start }}</span>Menu
+      </div>
+      <sc-if value="{{ pl.paused }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:470px;background:linear-gradient(135deg,rgba(23,38,58,.94),rgba(11,20,33,.96) 65%);backdrop-filter:blur(24px);box-shadow:inset -1px 0 0 rgba(221,230,244,.14),30px 0 80px rgba(0,0,0,.5);padding:56px 32px 32px;display:flex;flex-direction:column;gap:6px;animation:{{ pl.panelIn }}">
+          <span style="font:600 34px/1.05 'Space Grotesk';letter-spacing:-.02em;color:#fff;margin:14px 0 6px">{{ pl.t }}</span>
+          <span style="font:500 14px/1.3 Manrope;color:#9AA8BC;margin-bottom:26px">{{ pl.sys }} · {{ pl.core }} · session 38 min</span>
+          <sc-for list="{{ pl.menu }}" as="p" hint-placeholder-count="7">
+            <div onMouseEnter="{{ p.enter }}" onClick="{{ p.click }}" style="height:54px;border-radius:12px;display:flex;align-items:center;gap:16px;padding:0 16px;cursor:pointer;font:600 17px/1 Manrope;background:{{ p.bg }};color:{{ p.fg }};box-shadow:{{ p.sh }};transform:{{ p.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+              <span class="ms" style="font-size:23px;font-variation-settings:'FILL' 1">{{ p.i }}</span><span style="flex:1">{{ p.l }}</span><span style="font:600 13px/1 Manrope;opacity:.65">{{ p.r }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="position:absolute;left:520px;right:48px;top:640px;display:flex;flex-direction:column;gap:14px;animation:{{ pl.slotsIn }}">
+          <span style="font:600 18px/1 'Space Grotesk';color:#fff">Snapshots</span>
+          <div style="display:flex;gap:16px">
+            <sc-for list="{{ pl.slots }}" as="sn" hint-placeholder-count="4">
+              <div onMouseEnter="{{ sn.enter }}" onClick="{{ sn.click }}" style="width:198px;display:flex;flex-direction:column;gap:9px;cursor:pointer;animation:{{ sn.anim }}">
+                <div style="height:112px;border-radius:10px;position:relative;overflow:hidden;background:{{ sn.bg }};box-shadow:{{ sn.sh }};transform:{{ sn.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+                  <sc-if value="{{ sn.tag }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:8px;top:8px;height:22px;padding:0 8px;border-radius:11px;display:flex;align-items:center;background:rgba(6,11,20,.78);font:700 11px/1 Manrope;color:{{ sn.tagC }}">{{ sn.tag }}</span></sc-if>
+                </div>
+                <span style="font:700 14px/1 Manrope;color:#DDE6F4">{{ sn.l }} <span style="font-weight:500;color:#9AA8BC">· {{ sn.t }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ln.on }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:20;pointer-events:none;background:rgba(0,0,0,{{ ln.dim }});transition:background-color 520ms">
+      <div style="position:absolute;left:{{ ln.x }}px;top:{{ ln.y }}px;width:{{ ln.w }}px;height:{{ ln.h }}px;border-radius:{{ ln.r }}px;overflow:hidden;background:{{ ln.shot }};opacity:{{ ln.op }};transform:{{ ln.tr }};box-shadow:0 0 0 2px rgba(0,123,255,{{ ln.ring }}),0 0 120px rgba(0,123,255,{{ ln.ring }});transition:{{ ln.t }}">
+        <div style="position:absolute;inset:0;opacity:{{ ln.coverOp }};transition:opacity 420ms 120ms"><dc-import name="Cover" g="{{ ln.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:{{ ln.txtOp }};transition:opacity 320ms">
+        <span style="font:600 26px/1 'Space Grotesk';color:#fff">{{ ln.title }}</span>
+        <span style="font:500 15px/1 Manrope;color:#DDE6F4">{{ ln.sub }}</span>
+        <div style="width:260px;height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:{{ ln.prog }}%;background:#007BFF;box-shadow:0 0 12px #007BFF;transition:width 700ms cubic-bezier(0.22,1,0.36,1)"></div></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sr.on }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:27;background:rgba(3,7,13,.9);backdrop-filter:blur(16px);animation:{{ sr.anim }}">
+      <div style="position:absolute;left:152px;right:48px;top:92px;display:flex;flex-direction:column;gap:14px">
+        <span style="font:500 13px/1 'Space Grotesk';letter-spacing:.3em;color:#9AA8BC">FIND A GAME</span>
+        <div style="display:flex;align-items:center;gap:16px;height:76px;padding:0 24px;border-radius:20px;background:rgba(221,230,244,.05);box-shadow:inset 0 0 0 2px rgba(0,123,255,.6),0 0 0 7px rgba(0,123,255,.12)">
+          <span class="ms" style="font-size:30px;color:#4DA3FF">search</span>
+          <span style="font:600 34px/1 'Space Grotesk';letter-spacing:-.02em;color:{{ sr.qC }};white-space:pre">{{ sr.qShow }}</span>
+          <span style="width:3px;height:36px;margin-left:-12px;border-radius:2px;background:#007BFF;animation:ez-blink 1s linear infinite"></span>
+        </div>
+      </div>
+      <div style="position:absolute;left:152px;width:600px;top:236px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px">
+        <sc-for list="{{ sr.keys }}" as="k" hint-placeholder-count="38">
+          <div onMouseEnter="{{ k.enter }}" onClick="{{ k.click }}" style="grid-column:{{ k.span }};height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:700 18px/1 'Space Grotesk';background:{{ k.bg }};color:{{ k.fg }};box-shadow:{{ k.sh }};transform:{{ k.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+            <sc-if value="{{ k.hasI }}" hint-placeholder-val="{{ false }}"><span class="ms" style="font-size:22px">backspace</span></sc-if>{{ k.l }}
+          </div>
+        </sc-for>
+      </div>
+      <span style="position:absolute;left:152px;top:504px;width:600px;font:500 14px/1.5 Manrope;color:#9AA8BC">Or type on any keyboard. Titles and systems both match, so “gba” works too.</span>
+      <div style="position:absolute;left:800px;right:48px;top:236px;display:flex;flex-direction:column;gap:8px">
+        <span style="font:700 12.5px/1 Manrope;letter-spacing:.08em;text-transform:uppercase;color:#9AA8BC;margin-bottom:6px">{{ sr.label }}</span>
+        <sc-for list="{{ sr.res }}" as="r" hint-placeholder-count="5">
+          <div onMouseEnter="{{ r.enter }}" onClick="{{ r.click }}" style="height:72px;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 14px;cursor:pointer;background:{{ r.bg }};box-shadow:{{ r.sh }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+            <div style="position:relative;width:42px;height:56px;flex:none;border-radius:4px;overflow:hidden"><dc-import name="Cover" g="{{ r.g }}" style="position:absolute;inset:0" hint-size="100%,100%"></dc-import></div>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font:700 16px/1.1 Manrope;color:#fff">{{ r.t }}</span><span style="font:500 13px/1 Manrope;color:#9AA8BC">{{ r.sub }}</span></div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ sr.none }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:34px 28px;border-radius:20px;border:1.5px dashed rgba(221,230,244,.14);display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <span class="ms" style="font-size:40px;color:#687384">search_off</span>
+            <span style="font:600 22px/1.2 'Space Grotesk';color:#fff">Nothing called “{{ sr.q }}”</span>
+            <span style="font:500 15px/1.55 Manrope;color:#9AA8BC;text-wrap:pretty">Check the spelling, or search by system. Games you haven’t added yet won’t show up here.</span>
+            <div onMouseEnter="{{ sr.clear.enter }}" onClick="{{ sr.clear.click }}" style="margin-top:8px;height:50px;padding:0 20px;border-radius:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 15px/1 Manrope;background:{{ sr.clear.bg }};color:#DDE6F4;box-shadow:{{ sr.clear.sh }};transform:{{ sr.clear.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)"><span class="ms" style="font-size:20px">backspace</span>Clear search</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sh.on }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ sh.close }}" style="position:absolute;inset:0;z-index:28;background:rgba(2,7,13,.6)"></div>
+    <div style="position:absolute;left:50%;bottom:0;width:560px;margin-left:-280px;z-index:29;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#182231,#0A0F18);box-shadow:inset 0 1px 0 rgba(221,230,244,.17),0 -14px 46px rgba(0,0,0,.6);padding:14px 20px 76px;display:flex;flex-direction:column;gap:6px;animation:{{ sh.anim }}">
+      <div style="width:44px;height:5px;border-radius:3px;background:rgba(221,230,244,.2);align-self:center;margin-bottom:10px"></div>
+      <span style="font:600 22px/1.1 'Space Grotesk';color:#fff;padding:0 12px">{{ sh.title }}</span>
+      <span style="font:500 14px/1 Manrope;color:#9AA8BC;padding:0 12px 10px">{{ sh.sub }}</span>
+      <sc-for list="{{ sh.items }}" as="p" hint-placeholder-count="4">
+        <div onMouseEnter="{{ p.enter }}" onClick="{{ p.click }}" style="height:54px;border-radius:12px;display:flex;align-items:center;gap:16px;padding:0 14px;cursor:pointer;font:600 16px/1 Manrope;background:{{ p.bg }};color:{{ p.fg }};box-shadow:{{ p.sh }};transform:{{ p.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)"><span class="ms" style="font-size:22px">{{ p.i }}</span>{{ p.l }}</div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ dg.on }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:30;background:rgba(2,7,13,.72);display:grid;place-items:center">
+      <div style="width:600px;padding:34px;border-radius:22px;background:linear-gradient(135deg,#17263A,#060B14 65%);box-shadow:inset 0 0 0 1px rgba(221,230,244,.19),0 35px 150px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px;animation:{{ dg.anim }}">
+        <span class="ms" style="font-size:34px;color:{{ dg.iconC }};font-variation-settings:'FILL' 1">{{ dg.icon }}</span>
+        <span style="font:600 28px/1.1 'Space Grotesk';letter-spacing:-.02em;color:#fff">{{ dg.title }}</span>
+        <span style="font:500 16px/1.6 Manrope;color:#9AA8BC;text-wrap:pretty">{{ dg.body }}</span>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <sc-for list="{{ dg.btns }}" as="b" hint-placeholder-count="2">
+            <div onMouseEnter="{{ b.enter }}" onClick="{{ b.click }}" style="height:52px;padding:0 20px;border-radius:12px;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 15px/1 Manrope;background:{{ b.bg }};color:{{ b.fg }};box-shadow:{{ b.sh }};transform:{{ b.tr }};transition:all 200ms cubic-bezier(0.22,1,0.36,1)">
+              <sc-if value="{{ b.hasG }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18);font:700 11px/1 'Space Grotesk'">{{ b.glyph }}</span></sc-if>{{ b.l }}
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="position:absolute;left:50%;bottom:{{ to.b }}px;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:12px;height:52px;padding:0 10px 0 18px;border-radius:26px;background:#14202F;box-shadow:inset 0 0 0 1px rgba(221,230,244,.17),0 20px 50px rgba(0,0,0,.6);font:600 15px/1 Manrope;white-space:nowrap;opacity:{{ to.op }};transition:opacity 320ms cubic-bezier(0.22,1,0.36,1),bottom 320ms cubic-bezier(0.22,1,0.36,1);pointer-events:{{ to.pe }}">
+    <span class="ms" style="font-size:21px;color:{{ to.iconC }};font-variation-settings:'FILL' 1">{{ to.icon }}</span><span style="padding-right:8px">{{ to.msg }}</span>
+    <sc-if value="{{ to.undo }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ to.undoClick }}" style="height:36px;padding:0 14px 0 8px;border-radius:18px;display:flex;align-items:center;gap:8px;background:rgba(0,123,255,.18);color:#fff;cursor:pointer"><span style="min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.18);font:700 10.5px/1 'Space Grotesk'">{{ gl.y }}</span>Undo</div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ idle }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:20px;background:rgba(0,123,255,.9);box-shadow:0 10px 30px rgba(0,123,255,.4);font:700 14px/1 Manrope;color:#fff;pointer-events:none"><span class="ms" style="font-size:20px">ads_click</span>Point here to take control · keyboard, mouse or gamepad</div>
+  </sc-if>
+  <sc-if value="{{ showHints }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;right:44px;bottom:0;height:64px;z-index:35;display:flex;align-items:center;gap:24px;font:600 14px/1 Manrope;color:#9AA8BC">
+      <sc-for list="{{ hints }}" as="h" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:9px"><span style="min-width:26px;height:26px;padding:0 7px;border-radius:13px;display:grid;place-items:center;background:rgba(221,230,244,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);font:700 11.5px/1 'Space Grotesk';color:#DDE6F4">{{ h.k }}</span>{{ h.l }}</div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;libraryStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3D&quot;,&quot;Shelf&quot;,&quot;Wall&quot;,&quot;Grid&quot;,&quot;List&quot;],&quot;default&quot;:&quot;3D&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Library&quot;},&quot;glyphs&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Xbox&quot;,&quot;PlayStation&quot;,&quot;Nintendo&quot;],&quot;default&quot;:&quot;Xbox&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Input&quot;},&quot;reducedMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Accessibility&quot;},&quot;startAt&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Library&quot;,&quot;First run&quot;],&quot;default&quot;:&quot;Library&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Flow&quot;},&quot;embedded&quot;:{&quot;editor&quot;:null,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const E='cubic-bezier(0.22,1,0.36,1)';
+const HALO='0 0 0 2px #007BFF,0 0 0 7px rgba(0,123,255,.24),0 16px 40px -12px rgba(0,123,255,.6)';
+const RING='inset 0 0 0 1px rgba(221,230,244,.14)';
+const SYS={NES:['Nintendo Entertainment System','NES',25,'NESByte'],SNES:['Super Nintendo','SNES',300,'SuperFX'],N64:['Nintendo 64','N64',150,'RCP64'],GB:['Game Boy','GB',115,'Gambatte'],GBC:['Game Boy Color','GBC',345,'Gambatte'],GBA:['Game Boy Advance','GBA',270,'AdvanceBit'],NDS:['Nintendo DS','NDS',215,'DualScreen'],PS1:['PlayStation','PS1',245,'Geometry1'],DC:['Dreamcast','DC',55,'DreamArc'],PSP:['PSP','PSP',190,'PortComp']};
+const CORE_OF={NES:'nes',SNES:'snes',N64:'n64',GB:'gb',GBC:'gb',GBA:'gba',NDS:'nds',PS1:'ps1',DC:'dc',PSP:'psp'};
+const mk=(a,isNew)=>{const [id,t,s,y,last,pt,snaps,size]=a;const S=SYS[s];return {id,t,s,y,last,pt,snaps,size,isNew:!!isNew,sysName:S[0],core:S[3],h:S[2],hand:['GB','GBC','GBA','NDS','PSP'].includes(s),
+ g:{title:t,sys:S[0],sysShort:S[1],year:y,block:`oklch(0.47 0.095 ${S[2]})`},
+ shot:`repeating-linear-gradient(135deg,oklch(0.34 0.07 ${S[2]}) 0 14px,oklch(0.29 0.07 ${S[2]}) 14px 28px)`,
+ thumb:`repeating-linear-gradient(45deg,oklch(0.37 0.07 ${S[2]}) 0 8px,oklch(0.31 0.07 ${S[2]}) 8px 16px)`,
+ tint:`oklch(0.42 0.11 ${S[2]})`}};
+const G0=[
+['lanterns','Lanterns of Vell','NDS',2008,'7 hr ago','14h 22m',4,'64.0 MB'],
+['aurora','Aurora Run','GBA',2003,'Yesterday','9h 05m',3,'16.0 MB'],
+['starfall','Starfall Courier','GBA',2004,'2 days ago','6h 48m',2,'8.0 MB'],
+['turbo','Turbo Meadow','NES',1989,'3 days ago','3h 40m',2,'256 KB'],
+['cinder','Cinder & Moss','GB',1995,'Last week','2h 12m',1,'1.0 MB'],
+['tidal','Tidal Arcana','SNES',1995,'Last week','11h 30m',2,'3.0 MB'],
+['iron','Ironvale 64','N64',1999,'2 weeks ago','5h 02m',1,'32.0 MB'],
+['orbit','Quiet Orbit','PSP',2007,'Last month','1h 15m',1,'740 MB'],
+['comet','Pocket Comet','GBC',2000,'Last month','48m',1,'2.0 MB'],
+['spire','Hollow Spire','SNES',1994,'Never played','—',0,'2.0 MB'],
+['glass','Glasswing','PS1',1998,'Never played','—',0,'512 MB'],
+['neon','Neon Harbor','DC',2000,'Never played','—',0,'1.1 GB']].map(a=>mk(a));
+const NEWG=[['ember','Ember Circuit','GBA',2005,'Never played','—',0,'16.0 MB'],['river','Riverlight','SNES',1996,'Never played','—',0,'4.0 MB'],['paper','Paper Lunar','NDS',2009,'Never played','—',0,'128 MB']].map(a=>mk(a,true));
+const C0=[
+{k:'nes',n:'Nintendo Entertainment System',c:'NESByte',v:'1.4.2',art:'nesbyte',inst:true,ext:'.nes .fds .zip',lic:'GPL-3.0-or-later'},
+{k:'snes',n:'Super Nintendo',c:'SuperFX',v:'2.1.0',art:'superfx',inst:true,ext:'.sfc .smc .zip',lic:'GPL-2.0-or-later'},
+{k:'gb',n:'Game Boy, Game Boy Color',c:'Gambatte',v:'0.5.1',art:'gambatte',inst:true,ext:'.gb .gbc .zip',lic:'GPL-2.0-only'},
+{k:'gba',n:'Game Boy Advance',c:'AdvanceBit',v:'0.10.3',art:'advancebit',inst:true,ext:'.gba .zip',lic:'MPL-2.0'},
+{k:'nds',n:'Nintendo DS',c:'DualScreen',v:'1.0.0',art:'dualscreen',inst:true,bios:'bios7.bin, bios9.bin, firmware.bin',biosOk:true,ext:'.nds .zip',lic:'GPL-3.0-only'},
+{k:'n64',n:'Nintendo 64',c:'RCP64',v:'2.6.0',art:'rcp64',inst:true,ext:'.z64 .n64 .v64',lic:'GPL-2.0-only'},
+{k:'ps1',n:'PlayStation',c:'Geometry1',v:'0.9.4',art:'geometry1',inst:true,bios:'scph5501.bin',biosOk:false,ext:'.cue .bin .chd .pbp',lic:'GPL-2.0-only'},
+{k:'psp',n:'PSP',c:'PortComp',v:'1.17.1',art:'portcomp',inst:true,ext:'.iso .cso .pbp',lic:'GPL-2.0-or-later'},
+{k:'dc',n:'Dreamcast, NAOMI',c:'DreamArc',v:'2.2.0',art:'dreamarc',inst:false,bios:'dc_boot.bin, dc_flash.bin',biosOk:true,ext:'.cdi .gdi .chd .cue',lic:'GPL-2.0-or-later'},
+{k:'md',n:'Genesis, Mega Drive',c:'BlastProc',v:'1.7.4',art:'blastproc',inst:false,ext:'.md .gen .sms .gg',lic:'Non-commercial'},
+{k:'arc',n:'Arcade',c:'CoinBox',v:'1.0.3',art:'coinbox',inst:false,ext:'.zip .7z',lic:'Non-commercial'},
+{k:'sat',n:'Saturn',c:'TwinSH',v:'1.32.1',art:'twinsh',inst:false,bios:'sega_101.bin',biosOk:false,ext:'.cue .chd',lic:'GPL-2.0-only'}];
+const CHEATS0=[
+{id:'c1',n:'Infinite health',fmt:'Action Replay DS',code:'94000130 FCFF0000\n02123A4C 00000063\nD2000000 00000000',on:true},
+{id:'c2',n:'Max gold',fmt:'Action Replay DS',code:'0212F1B0 0098967F',on:true},
+{id:'c3',n:'Walk through walls',fmt:'Action Replay DS',code:'94000130 FDFF0000\n1210A6C2 00000001\nD2000000 00000000',on:false},
+{id:'c4',n:'All maps unlocked',fmt:'Action Replay DS',code:'94000130 FFFB0000\nZZ0012G8 00000001',on:false,bad:'Line 2 isn’t a valid Action Replay code. Check for typos: codes use 0–9 and A–F.'}];
+const SNAPN=[{l:'Autosave',tag:'Auto',tagC:'#A8CEFF',t:'when you stopped'},{l:'Slot 1',t:'Yesterday 21:30'},{l:'Slot 2',t:'3 days ago'},{l:'Recovered',tag:'Crash-safe',tagC:'#FFC46B',t:'Last week'}];
+const GLY={Xbox:{a:'A',b:'B',x:'X',y:'Y',start:'≡',lb:'LB',rb:'RB',view:'⧉'},PlayStation:{a:'✕',b:'○',x:'□',y:'△',start:'OPT',lb:'L1',rb:'R1',view:'CREATE'},Nintendo:{a:'A',b:'B',x:'Y',y:'X',start:'+',lb:'L',rb:'R',view:'−'},Keyboard:{a:'Enter',b:'Esc',x:'Q',y:'E',start:'P',lb:'[',rb:']',view:'V'}};
+const RAIL=[['library','Library','grid_view'],['systems','Systems','sports_esports'],['capsule','Capsule','history'],['settings','Settings','settings'],['import','Add games','add_circle']];
+const LOOKS=[['3D','view_carousel','3D shelf','Covers turn in space, one at a time.'],['Shelf','view_agenda','Shelf','Rows: continue, handhelds, consoles.'],['Wall','panorama_horizontal','Wall','A curved wall you look along.'],['Grid','apps','Grid','Every cover at a glance.'],['List','view_list','List','Titles and details in columns.']];
+const TABS=[['Appearance','palette'],['Play','play_circle'],['Controls','sports_esports'],['Audio','volume_up'],['Storage','folder'],['About','info']];
+const FILES=['Games/NDS/paper_lunar.nds','Games/SNES/riverlight (USA).sfc','Games/GBA/ember-circuit.gba','Games/GBA/starfall_courier.gba','Games/GC/tide-engine.iso','Games/misc/readme.txt','Games/SNES/hollow_spire.smc','Games/PS1/glasswing.cue'];
+const FSTAT=[['New','#7DE89A'],['New','#7DE89A'],['New','#7DE89A'],['Already in collection','#9AA8BC'],['No system installed','#FFC46B'],['Not a game','#687384'],['Already in collection','#9AA8BC'],['Already in collection','#9AA8BC']];
+
+class Component extends DCLogic {
+  state={screen:(this.props.startAt||'Library')==='First run'?'onboard':'library',ob:0,look:({'Cover flow':'3D'}[this.props.libraryStyle]||this.props.libraryStyle||'3D'),boot:(this.props.startAt||'Library')!=='First run',search:null,focus:(this.props.startAt||'Library')==='First run'?'ob:0':'cv:lanterns',
+    selId:'lanterns',filter:'all',games:(this.props.startAt||'Library')==='First run'?[]:G0.slice(),favs:['lanterns','aurora'],dgId:'lanterns',
+    launch:null,paused:false,dialog:null,sheet:null,toast:null,enterOn:true,li:'key',cores:C0.map(c=>({...c})),coreTab:'inst',coreSel:'nes',installing:{},
+    imp:{step:'source',pct:0},set:{tab:0,rm:null,ambient:true,sounds:true,haptics:true,auto:true,crash:false,resume:true,mute:false,vol:80,text:100},
+    binds:{a:'A',b:'B',start:'Menu',qs:'RB',ff:'RT',ss:'LB'},remap:null,cheats:CHEATS0.map(c=>({...c})),snaps:{},pg:null,flash:0,hud:true,
+    tilt:{x:0,y:0},pr:null,nudge:null,shakeK:0,newSnap:null,clock:'',W:innerWidth,H:innerHeight,deleted:{}};
+  mem={};
+  componentDidMount(){
+    const sn={};G0.forEach(g=>{sn[g.id]=SNAPN.slice(0,g.snaps).map((s,i)=>({...s,id:g.id+'-'+i}))});this.setState({snaps:sn});
+    if(this.state.look==='Shelf'&&this.state.focus==='cv:lanterns')this.setState({focus:'cv:lanterns:c'});
+    setTimeout(()=>this.setState({boot:false}),1100);
+    this.onKey=e=>{if(this.props.embedded&&!this.active)return;const t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName))return;
+      if(this.state.remap){e.preventDefault();return this.assign(e.key.length===1?e.key.toUpperCase():e.key)}
+      if(!this.state.search&&this.state.screen==='library'&&this.layer()==='screen'&&!this.isEmpty()&&!this.state.launch&&/^[a-z0-9]$/i.test(e.key)&&!'qepv'.includes(e.key.toLowerCase())){e.preventDefault();this.cue('select');this.setState({li:'key',search:{q:e.key.toLowerCase(),ret:this.state.focus},focus:'kb:a'});return}
+      if(this.state.search&&!this.state.dialog){if(e.key.length===1&&/[a-z0-9 ]/i.test(e.key)){e.preventDefault();if(this.state.li!=='key')this.setState({li:'key'});return this.typeQ(e.key===' '?'␣':e.key.toLowerCase(),true)}if(e.key==='Backspace'){e.preventDefault();return this.typeQ('⌫',true)}}
+      const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'a',' ':'a',Escape:'b',Backspace:'b',q:'x',Q:'x',e:'y',E:'y',p:'start',P:'start','[':'lb',']':'rb',v:'view',V:'view','/':'search'};
+      const k=m[e.key];if(k){e.preventDefault();if(this.state.li!=='key')this.setState({li:'key'});this.input(k)}};
+    addEventListener('keydown',this.onKey);
+    this.onRs=()=>this.setState({W:innerWidth,H:innerHeight});addEventListener('resize',this.onRs);
+    const tick=()=>{const d=new Date();this.setState({clock:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')})};tick();this.clk=setInterval(tick,15000);
+    this.held={};const loop=()=>{this.raf=requestAnimationFrame(loop);let p=null;try{p=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean)}catch(e){}
+      if(!p||(this.props.embedded&&!this.active))return;this.pad=p;const nin=(this.props.glyphs||'Xbox')==='Nintendo';const map=[[nin?1:0,'a'],[nin?0:1,'b'],[2,'x'],[3,'y'],[9,'start'],[4,'lb'],[5,'rb'],[12,'up'],[13,'down'],[14,'left'],[15,'right'],[8,'view']];
+      const now=performance.now(),ax=p.axes||[];const cur={};map.forEach(([i,k])=>{if(p.buttons[i]&&p.buttons[i].pressed)cur[k]=1});
+      if(ax[0]<-.55)cur.left=1;if(ax[0]>.55)cur.right=1;if(ax[1]<-.55)cur.up=1;if(ax[1]>.55)cur.down=1;
+      Object.keys(cur).forEach(k=>{const h=this.held[k];const dir=['up','down','left','right'].includes(k);
+        if(!h){this.held[k]={t:now,r:now+380};if(this.state.li!=='pad')this.setState({li:'pad'});if(this.state.remap&&!dir)this.assign(this.gl()[k]);else this.input(k)}
+        else if(dir&&now>h.r){h.r=now+110;this.input(k)}});
+      Object.keys(this.held).forEach(k=>{if(!cur[k])delete this.held[k]})};loop();
+  }
+  componentWillUnmount(){removeEventListener('keydown',this.onKey);removeEventListener('resize',this.onRs);clearInterval(this.clk);cancelAnimationFrame(this.raf)}
+
+  rm(){const s=this.state.set.rm;return s===null?!!this.props.reducedMotion:s}
+  gl(){return this.state.li==='pad'?GLY[this.props.glyphs||'Xbox']:GLY.Keyboard}
+  cue(n){
+    const s=this.state.set;
+    if(s.haptics){const fx={move:[14,.12,0],select:[26,.35,.1],back:[22,.25,0],launch:[260,.5,.8],save:[70,.4,.5],error:[140,.2,.9],edge:[40,.0,.35],toggle:[20,.3,0]}[n];
+      if(fx){try{const va=this.pad&&this.pad.vibrationActuator;if(va&&va.playEffect)va.playEffect('dual-rumble',{duration:fx[0],weakMagnitude:fx[1],strongMagnitude:fx[2]})}catch(e){}}}
+    if(!s.sounds||s.mute)return;
+    try{const A=this.ac||(this.ac=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();const t=A.currentTime;
+      const tone=(f,d,type,g,at,f2)=>{const o=A.createOscillator(),v=A.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+d);v.gain.setValueAtTime(0,t+at);v.gain.linearRampToValueAtTime(g,t+at+.005);v.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(v).connect(A.destination);o.start(t+at);o.stop(t+at+d+.02)};
+      const noise=(d,g,at,hp)=>{const b=A.createBuffer(1,A.sampleRate*d,A.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const src=A.createBufferSource(),f=A.createBiquadFilter(),v=A.createGain();f.type='highpass';f.frequency.value=hp||2000;v.gain.value=g;src.buffer=b;src.connect(f).connect(v).connect(A.destination);src.start(t+at)};
+      ({move:()=>tone(1760,.035,'sine',.035,0),select:()=>{tone(880,.07,'triangle',.06,0);tone(1320,.09,'triangle',.05,.05)},back:()=>{tone(990,.06,'triangle',.05,0);tone(660,.08,'triangle',.045,.045)},
+        launch:()=>{noise(.6,.05,0,800);[440,554,659,880].forEach((f,i)=>tone(f,.7,'sine',.045,.08+i*.06,f*1.5))},save:()=>{noise(.05,.12,0,3000);tone(1568,.35,'sine',.05,.06);tone(2093,.4,'sine',.03,.12)},
+        error:()=>{tone(196,.12,'square',.035,0);tone(185,.14,'square',.035,.14)},edge:()=>tone(240,.06,'sine',.06,0,180),toast:()=>tone(1046,.12,'sine',.035,0),toggle:()=>tone(this._tog?1400:1000,.04,'sine',.04,0)}[n]||(()=>{}))()}catch(e){}
+  }
+  layer(){const s=this.state;return s.dialog?'dialog':s.search?'search':s.sheet?'sheet':'screen'}
+  setF(id,quiet){if(!id)return;if(id!==this.state.focus){const p={focus:id};if(this.selMap&&this.selMap[id])p.selId=this.selMap[id];if(id.startsWith('sy:'))p.coreSel=id.slice(3);if(id.startsWith('st:'))p.set={...this.state.set,tab:+id.slice(3)};this.setState(p);if(!quiet)this.cue('move')}}
+  ptr(id){if(this.state.li!=='mouse')this.setState({li:'mouse'});this.setF(id,true)}
+  click(id){this.setF(id,true);this.activate(id)}
+  activate(id){const fn=this.A[id];if(!fn)return;this.setState({pr:id});setTimeout(()=>this.setState({pr:null}),130);this.cue('select');fn()}
+  bump(dir){this.cue('edge');this.setState({nudge:dir});clearTimeout(this.nt);this.nt=setTimeout(()=>this.setState({nudge:null}),140)}
+  nud(){const n=this.state.nudge;return n==='left'?' translateX(-6px)':n==='right'?' translateX(6px)':n==='up'?' translateY(-6px)':n==='down'?' translateY(6px)':''}
+
+  input(k){
+    const s=this.state;if(s.launch)return;
+    if(s.toast&&s.toast.undo&&k==='y')return this.undo();
+    if(['up','down','left','right'].includes(k))return this.move(k);
+    if(k==='a')return this.activate(s.focus);
+    if(k==='b')return this.back();
+    const L=this.layer();if(L!=='screen')return;
+    const sc=s.screen;
+    if(sc==='player'&&k==='start'){return s.paused?this.resume():this.pause()}
+    if(sc==='library'&&!this.isEmpty()){if(k==='view'){this.cue('select');return this.cycleLook(1)}if(k==='search')return this.openSearch();if(k==='y')return this.openDetail(s.selId);if(k==='x')return this.gameSheet(s.selId);if(k==='lb'||k==='rb')return this.cycleFilter(k==='rb'?1:-1)}
+    if(sc==='detail'&&k==='y')return this.toggleFav(s.dgId);
+    if(sc==='systems'){if(k==='lb'||k==='rb')return this.setCoreTab(s.coreTab==='inst'?'avail':'inst');if(k==='x')return this.removeCore(s.coreSel)}
+    if(sc==='settings'&&(k==='lb'||k==='rb')){const t=(s.set.tab+(k==='rb'?1:5))%6;this.cue('move');return this.setState({set:{...s.set,tab:t},focus:'st:'+t})}
+    if(sc==='capsule'&&k==='x'&&s.focus.startsWith('cs:'))return this.delSnap(s.focus.slice(3));
+  }
+  move(dir){
+    const id=this.state.focus;const L=this.layer();
+    if(L==='screen'&&id.startsWith('rail:')){const ids=RAIL.map(r=>'rail:'+r[0]);const i=ids.indexOf(id);
+      if(dir==='up'||dir==='down'){const n=i+(dir==='up'?-1:1);return n>=0&&n<ids.length?this.setF(ids[n]):this.bump(dir)}
+      if(dir==='right')return this.setF(this.mem[this.state.screen]||this.firstId());return this.bump(dir)}
+    const R=this.Rows[L]||[];let r=R.findIndex(x=>x.ids.includes(id));
+    if(r<0){return this.setF(this.firstId())}
+    const row=R[r],c=row.ids.indexOf(id);const horiz=dir==='left'||dir==='right';
+    if(horiz&&!row.v){const n=c+(dir==='left'?-1:1);if(n>=0&&n<row.ids.length)return this.setF(row.ids[n])}
+    if(!horiz&&row.v){const n=c+(dir==='up'?-1:1);if(n>=0&&n<row.ids.length)return this.setF(row.ids[n])}
+    if(row[dir])return this.setF(row[dir]);
+    if(horiz){if(dir==='left'&&L==='screen'&&this.hasRail()){this.mem[this.state.screen]=id;return this.setF('rail:'+this.railKey())}return this.bump(dir)}
+    const n=r+(dir==='up'?-1:1);if(n<0||n>=R.length)return this.bump(dir);
+    const t=R[n];const ci=row.v?0:c;this.setF(t.restore&&t.ids.includes(t.restore)?t.restore:t.ids[Math.min(ci,t.ids.length-1)]);
+  }
+  firstId(){const R=this.Rows[this.layer()]||[];const r=R.find(x=>x.main)||R[0];return r?(r.restore&&r.ids.includes(r.restore)?r.restore:r.ids[0]):null}
+  hasRail(){return ['library','systems','capsule','settings','import'].includes(this.state.screen)}
+  railKey(){return this.state.screen}
+  back(){
+    const s=this.state;this.cue('back');
+    if(s.dialog){const c=s.dialog.cancel;this.setState({dialog:null,focus:s.dialog.ret||s.focus});c&&c();return}
+    if(s.search){this.setState({search:null,focus:s.search.ret});return}
+    if(s.sheet){this.setState({sheet:null,focus:s.sheet.ret});return}
+    if(s.focus.startsWith('rail:'))return this.setF(this.mem[s.screen]||this.firstId());
+    switch(s.screen){
+      case 'player':return s.paused?this.resume():null;
+      case 'detail':return this.go('library','cv:'+s.dgId);
+      case 'cheats':return this.go(this.cheatsFrom==='player'?'player':'detail',this.cheatsFrom==='player'?'pm:cheats':'dt:cheats');
+      case 'onboard':return s.ob>0?this.setState({ob:s.ob-1,focus:'ob:0'}):null;
+      case 'import':if(s.imp.step==='scan'){clearInterval(this.scanT);this.toast('Scan stopped. Nothing was added.','info')}return s.imp.step==='review'?this.setState({imp:{step:'source',pct:0},focus:'im:0'}):this.go('library');
+      case 'systems':case 'capsule':case 'settings':return this.go('library');
+      case 'library':return this.setF('cv:'+s.selId);
+    }
+  }
+  go(screen,focus,extra){
+    const s=this.state;if(s.focus&&!s.focus.startsWith('rail:'))this.mem[s.screen]=s.focus;
+    const m=this.mem[screen];
+    this.setState({screen,focus:focus||m||'',enterOn:false,sheet:null,dialog:null,...(extra||{})},()=>{
+      if(!focus&&!this.mem[screen])this.setState({focus:this.firstId()});
+      requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({enterOn:true})))});
+  }
+  toast(msg,kind,undo){clearTimeout(this.tt);const ic={ok:['check_circle','#7DE89A'],info:['info','#4DA3FF'],save:['bookmark_added','#4DA3FF'],del:['delete','#9AA8BC'],err:['error','#FF6B5E']}[kind||'info'];
+    this.setState({toast:{msg,icon:ic[0],iconC:ic[1],undo}});this.cue('toast');this.tt=setTimeout(()=>this.setState({toast:null}),undo?6000:3600)}
+  undo(){const u=this.state.toast.undo;this.setState({toast:null});this.cue('select');u()}
+
+  isEmpty(){return this.state.games.length===0}
+  filtered(){const s=this.state;return s.games.filter(g=>s.filter==='all'||(s.filter==='fav'?s.favs.includes(g.id):g.s===s.filter))}
+  filters(){const s=this.state;const out=[{k:'all',l:'All games',n:s.games.length},{k:'fav',l:'Favorites',n:s.games.filter(g=>s.favs.includes(g.id)).length}];
+    Object.keys(SYS).forEach(k=>{const n=s.games.filter(g=>g.s===k).length;if(n)out.push({k,l:SYS[k][1],n})});return out}
+  setFilter(k){const s=this.state;const list=s.games.filter(g=>k==='all'||(k==='fav'?s.favs.includes(g.id):g.s===k));if(!list.length)return this.bump();
+    this.setState({filter:k,selId:list[0].id,focus:s.focus.startsWith('ch:')?'ch:'+k:'cv:'+list[0].id})}
+  cycleFilter(d){const f=this.filters();const i=f.findIndex(x=>x.k===this.state.filter);const n=f[(i+d+f.length)%f.length];this.cue('move');this.setFilter(n.k)}
+  game(id){return this.state.games.find(g=>g.id===id)||G0[0]}
+  toggleFav(id){const s=this.state;const on=!s.favs.includes(id);this._tog=on;this.cue('toggle');this.setState({favs:on?[...s.favs,id]:s.favs.filter(x=>x!==id)});this.toast(on?'Added to favorites':'Removed from favorites',on?'ok':'info')}
+  openDetail(id){this.go('detail','dt:play',{dgId:id,tilt:{x:0,y:0}})}
+  gameSheet(id){const g=this.game(id),s=this.state;const fav=s.favs.includes(id);
+    this.setState({sheet:{ret:s.focus,title:g.t,sub:g.sysName+' · '+g.size,items:[
+      {id:'sh:play',l:g.snaps?'Resume':'Play',i:'play_arrow',fn:()=>{this.setState({sheet:null});this.launchGame(g)}},
+      {id:'sh:detail',l:'Details and snapshots',i:'info',fn:()=>{this.setState({sheet:null});this.openDetail(id)}},
+      {id:'sh:fav',l:fav?'Remove from favorites':'Add to favorites',i:fav?'heart_minus':'favorite',fn:()=>{this.setState({sheet:null,focus:s.focus});this.toggleFav(id)}},
+      {id:'sh:cheats',l:'Cheats',i:'bolt',fn:()=>{this.setState({sheet:null});this.cheatsFrom='detail';this.go('cheats','cht:c1',{dgId:id})}},
+      {id:'sh:hide',l:'Remove from collection',i:'delete',danger:true,fn:()=>this.confirmRemoveGame(g,s.focus)}]},focus:'sh:play'})}
+  confirmRemoveGame(g,ret){this.setState({sheet:null});this.ask({icon:'delete',iconC:'#FF8A80',title:'Remove '+g.t+'?',body:'It leaves your collection. The file stays in its folder and its snapshots stay in your time capsule, so you can bring it back any time.',ret,
+    btns:[{id:'dg:cancel',l:'Keep it',kind:'secondary',g:'b',fn:()=>this.setState({dialog:null,focus:ret})},{id:'dg:ok',l:'Remove',kind:'danger',fn:()=>{const s=this.state;const idx=s.games.findIndex(x=>x.id===g.id);const games=s.games.filter(x=>x.id!==g.id);const nx=games[Math.min(idx,games.length-1)];
+      this.setState({dialog:null,games,selId:nx?nx.id:null,focus:nx?'cv:'+nx.id:'em:add'});this.toast(g.t+' removed','del',()=>{const gs=this.state.games.slice();gs.splice(idx,0,g);this.setState({games:gs,selId:g.id,focus:'cv:'+g.id})})}}]})}
+  ask(d){this.setState({dialog:{...d,ret:d.ret||this.state.focus,k:Date.now()},focus:d.btns[0].id});if(d.tone==='error')this.cue('error')}
+
+  launchError(g){const c=this.state.cores.find(x=>x.k===CORE_OF[g.s]);
+    if(!c||!c.inst)return {icon:'extension_off',title:g.sysName+' isn’t installed',body:g.t+' needs the '+(c?c.c:'')+' core. It’s bundled with ezCORE and installs offline in a few seconds.',
+      btns:[{id:'dg:sys',l:'Open Systems',kind:'primary',g:'a',fn:()=>this.go('systems','sy:'+c.k,{coreTab:'avail',coreSel:c.k})},{id:'dg:cancel',l:'Not now',kind:'secondary',fn:()=>this.setState({dialog:null,focus:this.state.dialog.ret})}]};
+    if(c.bios&&!c.biosOk)return {icon:'memory',title:'BIOS file needed',body:'The '+g.sysName+' core needs '+c.bios+'. ezCORE never downloads BIOS files: copy the one dumped from your own console into your games folder and it will be found automatically.',
+      btns:[{id:'dg:ok',l:'Got it',kind:'primary',g:'a',fn:()=>this.setState({dialog:null,focus:this.state.dialog.ret})},{id:'dg:sys',l:'See core details',kind:'secondary',fn:()=>this.go('systems','sy:'+c.k,{coreTab:'inst',coreSel:c.k})}]};
+    return null}
+  launchGame(g,from,slot){
+    const err=this.launchError(g);if(err)return this.ask({...err,tone:'error',iconC:'#FFC46B'});
+    const fr=from||{x:585,y:256,w:270,h:360};this.cue('launch');
+    this.setState({launch:{g,ph:0,fr,slot:slot||(g.snaps?'Autosave':null)}});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState(s=>({launch:{...s.launch,ph:1}}))));
+    setTimeout(()=>this.setState(s=>({launch:s.launch&&{...s.launch,ph:2}})),560);
+    setTimeout(()=>{this.mem.player=null;this.setState(s=>({screen:'player',pg:g,paused:false,hud:true,focus:'',launch:s.launch&&{...s.launch,ph:3},
+      games:[g,...s.games.filter(x=>x.id!==g.id)].map(x=>x.id===g.id?{...x,last:'Just now',isNew:false}:x),selId:g.id}))},1250);
+    setTimeout(()=>this.setState({launch:null}),1700);
+    setTimeout(()=>{if(this.state.screen==='player'&&this.state.launch==null)this.toast(slot||g.snaps?'Picked up where you left off':'Starting '+g.t,'save')},1750);
+    clearTimeout(this.hudT);this.hudT=setTimeout(()=>this.setState({hud:false}),5000);
+  }
+  pause(){this.cue('select');this.setState({paused:true,focus:'pm:resume',hud:false})}
+  resume(){this.setState({paused:false,focus:''})}
+  saveSnap(){const s=this.state,g=s.pg;this.cue('save');this.setState({flash:1});requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({flash:0})));
+    const list=(s.snaps[g.id]||[]).slice();const n={id:g.id+'-'+Date.now(),l:'Slot '+(list.filter(x=>x.l.startsWith('Slot')).length+1),t:'Just now',fresh:true};
+    this.setState({snaps:{...s.snaps,[g.id]:[n,...list].slice(0,4)},newSnap:n.id});this.toast('Saved to '+n.l,'save')}
+  quitAsk(){const g=this.state.pg;this.ask({icon:'logout',iconC:'#4DA3FF',title:'Back to the library?',body:'ezCORE takes a snapshot of '+g.t+' as you leave, so you’ll pick up exactly here next time.',ret:'pm:quit',
+    btns:[{id:'dg:quit',l:'Quit to library',kind:'primary',g:'a',fn:()=>{this.setState({paused:false});this.go('library','cv:'+g.id,{selId:g.id,filter:'all'});setTimeout(()=>this.toast('Snapshot saved · '+g.t,'save'),400)}},{id:'dg:stay',l:'Keep playing',kind:'secondary',fn:()=>this.setState({dialog:null,focus:'pm:quit'})}]})}
+
+  setCoreTab(t){const s=this.state;const first=s.cores.find(c=>(t==='inst')===c.inst);this.cue('move');this.setState({coreTab:t,focus:first?'sy:'+first.k:'syt:'+t,coreSel:first?first.k:s.coreSel})}
+  installCore(k){const s=this.state;if(s.installing[k]!=null)return;this.setState({installing:{...s.installing,[k]:0}});let p=0;
+    const t=setInterval(()=>{p+=Math.random()*9+4;if(p>=100){clearInterval(t);const st=this.state;const ins={...st.installing};delete ins[k];
+      this.setState({installing:ins,cores:st.cores.map(c=>c.k===k?{...c,inst:true,fresh:Date.now()}:c)});const c=st.cores.find(x=>x.k===k);this.cue('save');this.toast(c.c+' is ready · verified on this device','ok')}
+      else this.setState(st=>({installing:{...st.installing,[k]:Math.min(99,p)}}))},120)}
+  removeCore(k){const c=this.state.cores.find(x=>x.k===k);if(!c||!c.inst)return this.bump();const n=this.state.games.filter(g=>CORE_OF[g.s]===k).length;
+    this.ask({icon:'delete',iconC:'#FF8A80',title:'Remove '+c.c+'?',body:(n?n+(n>1?' games use':' game uses')+' this core. ':'')+'Your games and snapshots stay on this device. You can reinstall it offline from Available.',
+      btns:[{id:'dg:keep',l:'Keep it',kind:'secondary',fn:()=>this.setState({dialog:null,focus:'sy:'+k})},{id:'dg:rm',l:'Remove',kind:'danger',fn:()=>{this.setState(s=>({dialog:null,cores:s.cores.map(x=>x.k===k?{...x,inst:false}:x),focus:'syt:inst'}));
+        this.toast(c.c+' removed','del',()=>this.setState(s=>({cores:s.cores.map(x=>x.k===k?{...x,inst:true}:x),coreTab:'inst',focus:'sy:'+k,coreSel:k})))}}]})}
+
+  startScan(){clearInterval(this.scanT);this.go('import','',{imp:{step:'scan',pct:0}});let p=0;
+    this.scanT=setInterval(()=>{p+=2.2;if(p>=100){clearInterval(this.scanT);this.cue('save');this.setState({imp:{step:'review',pct:100},focus:'im:add'})}else this.setState({imp:{step:'scan',pct:Math.round(p)}})},70)}
+  addScanned(){const s=this.state;const add=NEWG.filter(n=>!s.games.find(g=>g.id===n.id));const games=[...add,...s.games];
+    if(this.fromOnboard){this.fromOnboard=false;this.setState({games:[...add,...G0]})}
+    else this.setState({games});
+    this.setState({imp:{step:'source',pct:0},filter:'all'});const first=(this.state.games[0]||add[0]);
+    this.go('library','cv:'+first.id,{selId:first.id});setTimeout(()=>this.toast('Collection updated · '+add.length+' games added','ok'),450)}
+  delSnap(sid){const s=this.state;let gid=null,idx=-1;Object.keys(s.snaps).forEach(k=>{const i=s.snaps[k].findIndex(x=>x.id===sid);if(i>=0){gid=k;idx=i}});if(!gid)return;const sn=s.snaps[gid][idx];
+    this.ask({icon:'delete',iconC:'#FF8A80',title:'Delete this snapshot?',body:sn.l+' of '+this.game(gid).t+' ('+sn.t+'). Other snapshots and your in-game saves are not affected.',ret:'cs:'+sid,
+      btns:[{id:'dg:keep',l:'Keep it',kind:'secondary',fn:()=>this.setState({dialog:null,focus:'cs:'+sid})},{id:'dg:del',l:'Delete',kind:'danger',fn:()=>{const list=s.snaps[gid].filter(x=>x.id!==sid);const nx=list[Math.min(idx,list.length-1)];
+        this.setState(st=>({dialog:null,snaps:{...st.snaps,[gid]:list},focus:nx?'cs:'+nx.id:this.firstIdAfter()}));
+        this.toast('Snapshot deleted','del',()=>this.setState(st=>{const l=st.snaps[gid].slice();l.splice(idx,0,sn);return {snaps:{...st.snaps,[gid]:l},focus:'cs:'+sid}}))}}]})}
+  firstIdAfter(){return 'rail:capsule'}
+  assign(label){const s=this.state;clearTimeout(this.remT);const k=s.remap.k;this.cue('save');this.setState({remap:null,binds:{...s.binds,[k]:label}});this.toast(s.remap.l+' set to '+label,'ok')}
+  toggleSet(k){const s=this.state;const v=k==='rm'?!this.rm():!s.set[k];this._tog=v;this.setState({set:{...s.set,[k]:v}},()=>this.cue('toggle'))}
+
+  setLook(k,announce){this.setState({look:k},()=>{const f=this.state.focus;if(this.state.screen==='library'&&!/^(lk|hd):/.test(f))this.fixFocus();if(announce)this.toast('Library look: '+LOOKS.find(l=>l[0]===k)[2],'info')})}
+  cycleLook(d){const ks=LOOKS.map(l=>l[0]);const i=ks.indexOf(this.state.look);this.setLook(ks[(i+d+ks.length)%ks.length],this.state.screen==='library')}
+  fixFocus(pref){const ids=(this.Rows.screen||[]).flatMap(r=>r.ids);const s=this.state;const c=[pref,'cv:'+s.selId,'cv:'+s.selId+':c'].find(x=>x&&ids.includes(x));this.setState({focus:c||this.firstId()})}
+  openSearch(){this.cue('select');this.setState({search:{q:'',ret:this.state.focus},focus:'kb:a'})}
+  typeQ(k,typed){const S=this.state.search;if(!S)return;const q=S.q;const nq=k==='⌫'?q.slice(0,-1):k==='␣'?(q&&!q.endsWith(' ')?q+' ':q):(q+k).slice(0,24);if(typed)this.cue('move');this.setState({search:{...S,q:nq}})}
+  askDrive(){this.ask({icon:'folder_off',iconC:'#FFC46B',title:'ezCORE can’t open “SD-CARD” yet',body:'Your device asks before any app reads a removable drive. Allow access once and ezCORE remembers it. Nothing is copied off the drive or sent anywhere.',ret:'im:2',
+    btns:[{id:'dg:allow',l:'Allow access',kind:'primary',g:'a',fn:()=>{this.setState({dialog:null});this.toast('Access allowed for SD-CARD','ok');setTimeout(()=>this.startScan(),500)}},{id:'dg:other',l:'Choose another folder',kind:'secondary',fn:()=>this.setState({dialog:null,focus:'im:1'})}]})}
+  cellsFor(k,hot){const A=hot?'rgba(0,123,255,.8)':'rgba(221,230,244,.3)',B=hot?'rgba(77,163,255,.32)':'rgba(221,230,244,.13)',L='rgba(59,139,255,.85)';const o=[];const c=(x,y,w,h,bg,tr,r)=>o.push({x,y,w,h,bg,tr:tr||'none',r:r==null?3:r});
+    if(k==='3D'){c(8,34,22,32,B,'rotateY(55deg)');c(30,30,26,38,B,'rotateY(45deg)');c(66,20,36,52,A);c(112,30,26,38,B,'rotateY(-45deg)');c(138,34,22,32,B,'rotateY(-55deg)');c(40,86,88,1.5,L,null,1)}
+    if(k==='Shelf'){for(let i=0;i<3;i++)c(10+i*52,10,46,30,i===0?A:B);c(0,45,168,1.5,L,null,1);for(let i=0;i<6;i++)c(10+i*26,54,20,30,B);c(0,88,168,1.5,L,null,1)}
+    if(k==='Wall'){for(let r=0;r<3;r++)for(let i=0;i<6;i++){const d=i-2.5;c(14+i*24,10+r*28,20,24,r===1&&i===2?A:B,'translateZ('+(-Math.abs(d)*16)+'px) rotateY('+(-d*14)+'deg)')}}
+    if(k==='Grid'){for(let r=0;r<3;r++)for(let i=0;i<7;i++)c(11+i*21,10+r*28,17,23,r===0&&i===0?A:B)}
+    if(k==='List'){for(let r=0;r<5;r++){c(14,10+r*17,12,12,r===0?A:B);c(32,13+r*17,r===0?96:70+((r*37)%30),6,r===0?A:B,null,3);c(140,13+r*17,14,6,B,null,3)}}
+    return o}
+  btn(id,l,i,kind,fn,gk,extra){
+    const f=this.state.focus===id;this.A[id]=fn;const P=kind==='primary',D=kind==='danger';
+    return {id,l,i:i||'',fill:P?1:0,glyph:gk?this.gl()[gk]:'',hasG:!!gk,px:l?20:0,...(extra||{}),
+      bg:P?(f?'#0086FF':'#007BFF'):D?(f?'rgba(255,107,94,.2)':'rgba(255,107,94,.08)'):(f?'rgba(221,230,244,.14)':'rgba(221,230,244,.05)'),
+      fg:P?'#fff':D?'#FF8A80':'#DDE6F4',
+      sh:f?HALO:(P?'0 10px 24px -10px rgba(0,123,255,.7),inset 0 1px 0 rgba(255,255,255,.22)':RING),
+      tr:this.state.pr===id?'scale(.95)':f?'translateY(-2px)'+this.nud():'none',enter:()=>this.ptr(id),click:()=>this.click(id)}}
+  card(id,fn){const f=this.state.focus===id;this.A[id]=fn;return {f,enter:()=>this.ptr(id),click:()=>this.click(id),sh:f?HALO:RING,tr:this.state.pr===id?'scale(.96)':f?'translateY(-4px) scale(1.03)'+this.nud():'none'}}
+  rowItem(id,fn){const f=this.state.focus===id;this.A[id]=fn;return {f,enter:()=>this.ptr(id),click:()=>this.click(id),bg:f?'rgba(221,230,244,.1)':'rgba(221,230,244,.035)',sh:f?HALO:RING,fg:f?'#fff':'#DDE6F4'}}
+
+  renderVals(){
+    const s=this.state,rm=this.rm(),gl=this.gl();this.A={};this.selMap={};const R={screen:[],sheet:[],dialog:[],search:[]};this.Rows=R;
+    const emb=!!this.props.embedded;const sc=emb?1:Math.min(s.W/1440,s.H/900);const v={sc,stX:emb?0:(s.W-1440*sc)/2,stY:emb?0:(s.H-900*sc)/2,gl,clock:s.clock,idle:emb&&!this.active};
+    const is={};['onboard','library','detail','player','systems','import','capsule','settings','cheats'].forEach(k=>is[k]=s.screen===k);v.is=is;
+    v.chrome=!is.player&&!is.onboard;v.showRail=this.hasRail();v.osLeft=v.showRail?152:64;
+    v.inputIcon=s.li==='pad'?'sports_esports':s.li==='mouse'?'mouse':'keyboard';v.inputLabel=s.li==='pad'?(this.props.glyphs||'Xbox')+' controller':s.li==='mouse'?'Mouse':'Keyboard';
+    const amb=s.set.ambient&&!rm;const ct=rm?'opacity 160ms linear':'all 650ms '+E;
+    const selG=s.games.find(g=>g.id===s.selId)||s.games[0];const curG=is.detail||is.cheats?this.game(s.dgId):is.player&&s.pg?s.pg:selG;
+    const selIdx=Math.max(0,this.filtered().findIndex(g=>g.id===s.selId));
+    v.bd={par:amb?`translateX(${-selIdx*14}px)`:'none',drift:amb?'ez-drift 120s linear infinite alternate':'none',tint:curG?curG.tint:'#10243F',tintOp:curG&&!is.onboard?.38:.2,planetY:is.onboard?640:is.library?730:800};
+    const lnOn=!!s.launch;v.app={tr:lnOn&&!rm&&s.launch.ph>0?'scale(.94)':'none',f:lnOn&&!rm&&s.launch.ph>0?'blur(6px)':'none',op:lnOn&&s.launch.ph>0?.35:1};
+    v.enter={op:s.enterOn?1:0,tr:s.enterOn||rm?'none':'translateY(22px) scale(.985)',t:s.enterOn?(rm?'opacity 160ms linear':'opacity 650ms '+E+',transform 650ms '+E):'none'};
+    v.rail=RAIL.map(([k,l,i],n)=>{const id='rail:'+k;this.A[id]=()=>{if(k==='import')return this.go('import','im:0',{imp:{step:'source',pct:0}});if(k!==s.screen)this.go(k);else this.setF(this.firstId())};
+      const f=s.focus===id,act=s.screen===k;return {l,i,mt:n===4?18:0,fill:act?1:0,bg:act?'linear-gradient(180deg,#0B5BD3,#06357A)':f?'rgba(221,230,244,.1)':'transparent',fg:act||f?'#fff':'#9AA8BC',
+        sh:f?HALO:act?'inset 0 0 0 1px rgba(77,163,255,.6),0 10px 30px -8px rgba(0,123,255,.6)':'none',tr:f?'scale(1.04)':'none',enter:()=>this.ptr(id),click:()=>this.click(id)}});
+
+    // LIBRARY
+    const style=s.look;const list=this.filtered();const empty=this.isEmpty();
+    v.lib={count:s.games.length+(s.games.length===1?' game':' games'),empty,boot:!empty&&s.boot,flow:!empty&&!s.boot&&style==='3D',wall:!empty&&!s.boot&&style==='Wall',shelf:!empty&&!s.boot&&style==='Shelf',grid:!empty&&!s.boot&&style==='Grid',list:!empty&&!s.boot&&style==='List',tools:!empty,hasDock:!empty&&!s.boot,floorOp:s.focus.startsWith('cv:')?1:.4};
+    v.chips=empty?[]:this.filters().map(fl=>{const id='ch:'+fl.k;this.A[id]=()=>this.setFilter(fl.k);const f=s.focus===id,act=s.filter===fl.k;
+      return {l:fl.l,n:fl.n,bg:act?'rgba(0,123,255,.2)':f?'rgba(221,230,244,.12)':'rgba(221,230,244,.05)',fg:act||f?'#fff':'#9AA8BC',sh:f?HALO:act?'inset 0 0 0 1px rgba(0,123,255,.6),0 0 16px rgba(0,123,255,.3)':'inset 0 0 0 1px rgba(221,230,244,.12)',tr:f?'translateY(-2px)':'none',enter:()=>this.ptr(id),click:()=>this.click(id)}});
+    v.srch=this.btn('hd:search','Find a game','search','secondary',()=>this.openSearch());
+    v.looks=LOOKS.map(([k,i,l])=>{const id='lk:'+k;this.A[id]=()=>this.setLook(k);const f=s.focus===id,act=s.look===k;return {i,l,showL:act,px:act?14:0,fill:act?1:0,bg:act?'rgba(0,123,255,.22)':f?'rgba(221,230,244,.12)':'transparent',fg:act||f?'#fff':'#9AA8BC',sh:f?HALO:act?'inset 0 0 0 1px rgba(0,123,255,.55)':'none',enter:()=>this.ptr(id),click:()=>this.click(id)}});
+    v.skel=[[150,200],[200,270],[270,360],[200,270],[150,200]].map(([w,h])=>({w,h,anim:rm?'none':'ez-shimmer 1.4s linear infinite'}));
+    if(is.library&&!empty)R.screen.push({ids:['hd:search',...LOOKS.map(l=>'lk:'+l[0])],restore:'lk:'+s.look});
+    if(is.library&&!empty)R.screen.push({ids:v.chips.map((c,i)=>'ch:'+this.filters()[i].k),restore:'ch:'+s.filter});
+    v.ghosts=[.3,.55,1,.55,.3].map(op=>({op}));
+    v.emptyBtns=[this.btn('em:add','Add games','create_new_folder','primary',()=>this.go('import','im:0',{imp:{step:'source',pct:0}})),this.btn('em:sys','Open Systems','sports_esports','secondary',()=>this.go('systems'))];
+    if(is.library&&empty)R.screen.push({ids:['em:add','em:sys'],main:true});
+    const badge=g=>g.isNew?['New','#007BFF']:(()=>{const c=s.cores.find(x=>x.k===CORE_OF[g.s]);return !c||!c.inst?['Needs core','rgba(255,196,107,.9)']:c.bios&&!c.biosOk?['Needs BIOS','rgba(255,196,107,.9)']:s.favs.includes(g.id)?['♥','rgba(6,11,20,.7)']:[null,null]})();
+    const coverFocus=s.focus.startsWith('cv:');
+    if(!empty&&style==='3D'){
+      v.flow=list.map((g,i)=>{const d=i-selIdx,a=Math.abs(d),sg=Math.sign(d),id='cv:'+g.id;this.selMap[id]=g.id;this.A[id]=()=>this.launchGame(g);const f=s.focus===id;const b=badge(g);
+        const x=d===0?0:sg*(196+(a-1)*104),ry=rm||d===0?0:-sg*58,z=d===0?(f?60:20):-150-(a-1)*30;
+        return {g:g.g,z:100-a,op:a>6?0:1,badge:b[0],badgeBg:b[1],shadeL:d>0?.55:0,shadeR:d<0?.55:0,
+          tr:`translateX(${x}px) translateZ(${rm?0:z}px) rotateY(${ry}deg) ${rm&&d!==0?'scale(.82)':''}`+(f?this.nud():''),
+          sh:f?HALO+',0 40px 80px -20px rgba(0,0,0,.9)':d===0?'0 0 0 1px rgba(0,123,255,.5),0 40px 80px -20px rgba(0,0,0,.9)':'0 30px 60px -20px rgba(0,0,0,.8)',
+          t:rm?'opacity 120ms linear,box-shadow 120ms':'transform 650ms '+E+',box-shadow 200ms '+E+',opacity 650ms',enter:()=>this.ptr(id),click:()=>this.click(id)}});
+      if(is.library)R.screen.push({ids:list.map(g=>'cv:'+g.id),restore:'cv:'+s.selId,main:true});
+    }
+    if(!empty&&style==='Wall'){
+      const C=6;const fi=selIdx,fc=fi%C,frw=Math.floor(fi/C),r0=Math.max(0,Math.min(frw-1,Math.ceil(list.length/C)-2));const step=0.15,Rr=1180;
+      v.wall=list.map((g,i)=>{const r=Math.floor(i/C),c=i%C,id='cv:'+g.id;this.selMap[id]=g.id;this.A[id]=()=>this.launchGame(g);const f=s.focus===id;const b=badge(g);
+        const a=(c-fc)*step+(rm?0:0);const x=rm?(c-fc)*184:Math.sin(a)*Rr,z=rm?0:(Math.cos(a)-1)*Rr;
+        return {g:g.g,top:14+(r-r0)*226,z:50-Math.abs(c-fc),op:Math.abs(c-fc)>4||r<r0||r>r0+1?0:(r===frw?1:.55),badge:b[0],badgeBg:b[1],
+          tr:`translateX(${x}px) translateZ(${z+(f&&!rm?70:0)}px) rotateY(${rm?0:-a*57.3}deg)`+(f?this.nud():''),
+          sh:f?HALO+',0 30px 60px -16px rgba(0,0,0,.9)':'0 20px 40px -16px rgba(0,0,0,.8),'+RING,t:rm?'opacity 120ms linear':'transform 650ms '+E+',top 650ms '+E+',opacity 650ms,box-shadow 200ms '+E,enter:()=>this.ptr(id),click:()=>this.click(id)}});
+      if(is.library){const rows=[];for(let i=0;i<list.length;i+=C)rows.push({ids:list.slice(i,i+C).map(g=>'cv:'+g.id),main:i===0});R.screen.push(...rows)}
+    }
+    if(!empty&&style==='Shelf'){
+      const cont=list.filter(g=>g.snaps>0).slice(0,6),hand=list.filter(g=>g.hand),home=list.filter(g=>!g.hand);
+      const defs=[['Continue playing','Picks up from your last snapshot',cont,true],['Handhelds',hand.length+' games',hand,false],['Home consoles',home.length+' games',home,false]].filter(d=>d[2].length);
+      let fr=0;defs.forEach((d,ri)=>{if(d[2].some(g=>s.focus==='cv:'+g.id+(d[3]?':c':'')))fr=ri});
+      const hs=defs.map(d=>d[3]?250:276);let off=0;for(let i=0;i<fr;i++)off+=hs[i];
+      v.shelfTr=`translateY(${-Math.max(0,off-(fr?30:0))}px)`+(rm?'':` rotateX(${4}deg)`);
+      v.shelfRows=defs.map((d,ri)=>{const ids=d[2].map(g=>'cv:'+g.id+(d[3]?':c':''));const fc=Math.max(0,ids.indexOf(s.focus));const w=d[3]?300:150,h=d[3]?190:200;
+        if(is.library)R.screen.push({ids,main:ri===0});
+        return {title:d[0],sub:d[1],h:hs[ri],op:ri===fr?1:.42,tx:`translateX(${-Math.max(0,fc-(d[3]?2:5))*(w+22)}px)`,
+          items:d[2].map((g,i)=>{const id=ids[i];this.selMap[id]=g.id;const c=this.card(id,()=>this.launchGame(g));return {...c,w,h,wide:d[3],tall:!d[3],g:g.g,shot:g.shot,title:g.t,sub:(s.snaps[g.id]&&s.snaps[g.id][0]?s.snaps[g.id][0].l:'Autosave')+' · '+g.last}})}});
+    }
+    v.grid=[];v.rows=[];v.gridTr='none';v.listTr='none';
+    if(!empty&&style==='Grid'){const C=8;const fr=Math.floor(selIdx/C);v.gridTr='translateY('+(-Math.max(0,fr-1)*200)+'px)';
+      v.grid=list.map((g,i)=>{const id='cv:'+g.id;this.selMap[id]=g.id;const c=this.card(id,()=>this.launchGame(g));const b=badge(g);return {...c,g:g.g,badge:b[0],badgeBg:b[1],op:Math.abs(Math.floor(i/C)-fr)>2?0:1}});
+      if(is.library)for(let i=0;i<list.length;i+=C)R.screen.push({ids:list.slice(i,i+C).map(g=>'cv:'+g.id),main:i===0});}
+    if(!empty&&style==='List'){v.listTr='translateY('+(-Math.max(0,selIdx-4)*70)+'px)';
+      v.rows=list.map(g=>{const id='cv:'+g.id;this.selMap[id]=g.id;const it=this.rowItem(id,()=>this.launchGame(g));const b=badge(g);return {...it,bg:it.f?'rgba(221,230,244,.1)':'transparent',sh:it.f?HALO:'inset 0 -1px 0 rgba(221,230,244,.06)',g:g.g,t:g.t,sys:g.sysName,last:g.last,pt:g.pt,sn:String((s.snaps[g.id]||[]).length||'—'),size:g.size,fav:s.favs.includes(g.id),badge:b[0]&&b[0]!=='♥'?b[0]:'',badgeC:b[0]==='New'?'#4DA3FF':'#FFC46B'}});
+      if(is.library)R.screen.push({ids:list.map(g=>'cv:'+g.id),v:true,main:true});}
+    if(!empty&&selG){
+      const sv=s.snaps[selG.id]||[];
+      v.dock={sys:selG.sysName.toUpperCase(),meta:selG.y+' · '+selG.size,title:selG.t,line:selG.snaps?('Last played '+selG.last+''):'Not played yet · starts from the beginning'};
+      v.dockBtns=[this.btn('dk:fav','',s.favs.includes(selG.id)?'favorite':'favorite_border','secondary',()=>this.toggleFav(selG.id),null,{fill:s.favs.includes(selG.id)?1:0}),
+        this.btn('dk:play',selG.snaps?'Resume':'Play','play_arrow','primary',()=>this.launchGame(selG),'a',{px:26}),
+        this.btn('dk:detail','Details','info','secondary',()=>this.openDetail(selG.id),'y'),
+        this.btn('dk:more','','more_horiz','secondary',()=>this.gameSheet(selG.id))];
+      if(is.library)R.screen.push({ids:['dk:fav','dk:play','dk:detail','dk:more'],restore:'dk:play'});
+    } else {v.dock={};v.dockBtns=[]}
+
+    // DETAIL
+    if(is.detail||is.cheats){const g=this.game(s.dgId);const sv=s.snaps[g.id]||[];const c=s.cores.find(x=>x.k===CORE_OF[g.s]);const on=s.cheats.filter(x=>x.on).length;
+      const tx=s.tilt.x,ty=s.tilt.y;
+      v.dt={g:g.g,t:g.t,sys:g.sysName.toUpperCase(),y:g.y,size:g.size,tint:g.tint,
+        coverTr:rm?'none':`rotateY(${14+tx*16}deg) rotateX(${3-ty*12}deg)`+(s.enterOn?'':' translateX(-120px) rotateY(30deg)'),
+        glare:rm?'none':`radial-gradient(60% 50% at ${50+tx*50}% ${30+ty*40}%,rgba(255,255,255,.14),transparent 70%)`,
+        tiltMove:e=>{const r=e.currentTarget.getBoundingClientRect();this.setState({tilt:{x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5}})},tiltLeave:()=>this.setState({tilt:{x:0,y:0}}),
+        stats:[{l:'Played',v:g.pt,c:'#DDE6F4'},{l:'Last played',v:g.last,c:'#DDE6F4'},{l:'Snapshots',v:String(sv.length),c:'#DDE6F4'},{l:'Core',v:c?c.c:'—',c:c&&c.inst&&!(c.bios&&!c.biosOk)?'#DDE6F4':'#FFC46B'}],
+        snapNote:sv.length?'Choose one to jump back in':'',noSnaps:!sv.length,
+        btns:[this.btn('dt:play',g.snaps?'Resume':'Play','play_arrow','primary',()=>this.launchGame(g,{x:150,y:150,w:360,h:480}),'a',{px:26}),
+          ...(g.snaps?[this.btn('dt:restart','Play from start','restart_alt','secondary',()=>this.launchGame(g,{x:150,y:150,w:360,h:480},'start'))]:[]),
+          this.btn('dt:cheats','Cheats'+(on?' · '+on+' on':''),'bolt','secondary',()=>{this.cheatsFrom='detail';this.go('cheats','cht:c1')}),
+          this.btn('dt:fav','',s.favs.includes(g.id)?'favorite':'favorite_border','secondary',()=>this.toggleFav(g.id),null,{fill:s.favs.includes(g.id)?1:0})],
+        snaps:sv.map(sn=>{const id='ds:'+sn.id;const c2=this.card(id,()=>this.launchGame(g,{x:150,y:150,w:360,h:480},sn.l));return {...c2,bg:g.thumb,l:sn.l,t:sn.t,tag:sn.tag||'',tagC:sn.tagC||'#fff'}})};
+      if(is.detail){R.screen.push({ids:v.dt.btns.map(b=>b.id),restore:'dt:play',main:true});if(sv.length)R.screen.push({ids:v.dt.snaps.map((x,i)=>'ds:'+sv[i].id)})}
+      // CHEATS
+      const cf=s.cheats.find(x=>'cht:'+x.id===s.focus)||s.cheats[0];
+      v.ct={t:g.t,sysU:g.sysName.toUpperCase(),fmt:cf.fmt,lines:cf.code.split('\n').length+' lines',code:cf.code,err:cf.bad||'',
+        list:s.cheats.map(x=>{const id='cht:'+x.id;const it=this.rowItem(id,()=>{if(x.bad){this.cue('error');this.setState({shakeK:Date.now(),shakeId:x.id});return}this._tog=!x.on;this.cue('toggle');this.setState(st=>({cheats:st.cheats.map(y=>y.id===x.id?{...y,on:!y.on}:y)}))});
+          return {...it,n:x.n,d:x.bad?'Invalid code · can’t be turned on':x.fmt+' · '+(x.on?'On':'Off'),dC:x.bad?'#FF8A80':'#9AA8BC',tBg:x.on?'#007BFF':'#38434C',kBg:x.on?'#fff':'#BDC7CE',kTr:x.on?'translateX(24px)':'none',tOp:x.bad?.35:1,
+            anim:s.shakeId===x.id&&s.shakeK&&Date.now()-s.shakeK<400&&!rm?'ez-shake 320ms '+E:'none'}}),
+        btns:[this.btn('chb:import','Import .cht file','upload_file','secondary',()=>this.toast('Imported 2 cheats from lanterns.cht','ok')),this.btn('chb:add','Add a code','add','secondary',()=>this.toast('Type or paste a code with the on-screen keyboard','info')),this.btn('chb:export','Export','ios_share','secondary',()=>this.toast('Saved lanterns-of-vell.cht to ~/Games/cheats','ok'))]};
+      if(is.cheats)R.screen.push({ids:s.cheats.map(x=>'cht:'+x.id),v:true,main:true,right:'chb:import'},{ids:v.ct.btns.map(b=>b.id),up:'cht:'+s.cheats[s.cheats.length-1].id});
+    } else {v.dt={g:{},stats:[],btns:[],snaps:[]};v.ct={list:[],btns:[]}}
+
+    // PLAYER
+    if(is.player&&s.pg){const g=s.pg;const sv=s.snaps[g.id]||[];const ps=s.paused;
+      v.pl={shot:g.shot,t:g.t,sys:g.sysName,core:g.core,res:g.s==='NDS'?'256×384 · two screens stacked · integer 2×':'native → integer scale · 4:3 · pillarboxed',paused:ps,
+        ambOp:ps?.25:.45,fTr:ps?(rm?'translateX(340px) scale(.6)':'translate(330px,-150px) scale(.56) perspective(1600px) rotateY(-8deg)'):'none',fR:ps?18:0,fSh:ps?'0 0 0 1px rgba(221,230,244,.2),0 40px 100px rgba(0,0,0,.8)':'none',
+        flash:s.flash?.85:0,flashT:s.flash?'none':'opacity 520ms '+E,hudOp:s.hud&&!ps?1:0,panelIn:rm?'none':'ez-rise 420ms '+E+' both',slotsIn:rm?'none':'ez-rise 520ms '+E+' 80ms both',
+        menu:[['resume','Resume','play_arrow',()=>this.resume(),''],['save','Save snapshot','bookmark_add',()=>this.saveSnap(),gl.lb==='['?'':s.binds.qs],['load','Load snapshot','history',()=>this.setF(sv.length?'ps:'+sv[0].id:'pm:load'),sv.length+' saved'],['cheats','Cheats','bolt',()=>{this.cheatsFrom='player';this.go('cheats','cht:c1',{dgId:g.id})},s.cheats.filter(x=>x.on).length+' on'],['controls','Controls','sports_esports',()=>{this.go('settings','so:a',{set:{...s.set,tab:2}})},''],['restart','Restart game','restart_alt',()=>this.ask({icon:'restart_alt',iconC:'#4DA3FF',title:'Restart '+g.t+'?',body:'Starts from the title screen. A snapshot of this moment is kept in your time capsule first.',ret:'pm:restart',btns:[{id:'dg:rs',l:'Restart',kind:'primary',g:'a',fn:()=>{this.setState({dialog:null,paused:false});this.toast('Restarted · this moment kept as a snapshot','save')}},{id:'dg:cn',l:'Cancel',kind:'secondary',fn:()=>this.setState({dialog:null,focus:'pm:restart'})}]}),''],['quit','Quit to library','logout',()=>this.quitAsk(),'']].map(([k,l,i,fn,r])=>({...this.btn('pm:'+k,l,i,k==='resume'?'secondary':'secondary',fn),r})),
+        slots:sv.map(sn=>{const id='ps:'+sn.id;const c=this.card(id,()=>{this.cue('launch');this.setState({paused:false,flash:1});requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({flash:0})));this.toast('Loaded '+sn.l,'save')});return {...c,bg:g.thumb,l:sn.l,t:sn.t,tag:sn.tag||'',tagC:sn.tagC||'#fff',anim:s.newSnap===sn.id&&!rm?'ez-rise 520ms '+E+' both':'none'}})};
+      if(ps){R.screen.push({ids:v.pl.menu.map(m=>m.id),v:true,main:true,right:sv.length?'ps:'+sv[0].id:null});if(sv.length)R.screen.push({ids:sv.map(x=>'ps:'+x.id),left:'pm:load'})}
+    } else v.pl={menu:[],slots:[]};
+
+    // SYSTEMS
+    if(is.systems){const tab=s.coreTab;const cs=s.cores.filter(c=>(tab==='inst')===c.inst||s.installing[c.k]!=null&&tab==='avail');
+      const tabs=[['inst','Installed',s.cores.filter(c=>c.inst).length],['avail','Available',s.cores.filter(c=>!c.inst).length]];
+      v.sy={tabs:tabs.map(([k,l,n])=>{const id='syt:'+k;this.A[id]=()=>this.setCoreTab(k);const f=s.focus===id,act=tab===k;return {l,n,bg:act?'rgba(0,123,255,.2)':f?'rgba(221,230,244,.12)':'rgba(221,230,244,.05)',fg:act||f?'#fff':'#9AA8BC',sh:f?HALO:act?'inset 0 0 0 1px rgba(0,123,255,.6)':'inset 0 0 0 1px rgba(221,230,244,.12)',enter:()=>this.ptr(id),click:()=>this.click(id)}}),
+        cards:cs.map(c=>{const id='sy:'+c.k;const ip=s.installing[c.k];const cd=this.card(id,()=>c.inst?(()=>{this.setState({filter:c.k==='gb'?'GB':Object.keys(CORE_OF).find(x=>CORE_OF[x]===c.k)||'all'});this.go('library','',{})})():this.installCore(c.k));
+          const st=ip!=null?['Installing · '+Math.round(ip)+'%','#A8CEFF']:!c.inst?['Not installed · '+(c.bios?'needs BIOS':'ready to install'),'#9AA8BC']:c.bios&&!c.biosOk?['BIOS missing','#FFC46B']:c.bios?['Ready · needs BIOS files','#7DE89A']:['Ready','#7DE89A'];
+          return {...cd,n:c.n,c:c.c+' '+c.v,art:c.art,st:st[0],stC:st[1],check:c.inst&&!(c.bios&&!c.biosOk),prog:ip!=null?ip:0,anim:c.fresh&&Date.now()-c.fresh<900&&!rm?'ez-rise 520ms '+E:'none'}})};
+      const p=s.cores.find(c=>c.k===s.coreSel)||cs[0]||s.cores[0];const ip=s.installing[p.k];
+      v.sy.p={n:p.n,c:p.c,v:p.v,art:p.art,facts:[{l:'Plays',v:p.ext,c:'#DDE6F4'},{l:'Licence',v:p.lic,c:'#DDE6F4'},{l:'BIOS',v:p.bios?('Required: '+p.bios+'. You supply these from hardware you own.'+(p.biosOk===false&&p.inst?' Not found yet.':'')):'Not required',c:p.bios&&p.biosOk===false&&p.inst?'#FFC46B':'#DDE6F4'},{l:'Source',v:p.inst?'Installed from the app bundle':'Bundled with ezCORE · installs offline',c:'#DDE6F4'},{l:'Trust',v:'Built and checked by the ezCORE project.',c:'#DDE6F4'}]};
+      v.sy.btns=p.inst?[this.btn('syp:show','Show games','grid_view','primary',()=>this.A['sy:'+p.k]&&this.A['sy:'+p.k]()),this.btn('syp:rm','Remove','delete','secondary',()=>this.removeCore(p.k),'x')]:[this.btn('syp:inst',ip!=null?'Installing…':'Install','download','primary',()=>this.installCore(p.k)),this.btn('syp:file','Install core from file','folder_open','secondary',()=>this.toast('Cores from files are labelled Unverified','info'))];
+      R.screen.push({ids:v.sy.tabs.map((t,i)=>'syt:'+tabs[i][0]),restore:'syt:'+tab});
+      for(let i=0;i<cs.length;i+=4)R.screen.push({ids:cs.slice(i,i+4).map(c=>'sy:'+c.k),right:v.sy.btns[0].id,main:i===0});
+      R.screen.push({ids:v.sy.btns.map(b=>b.id),v:true,left:'sy:'+p.k});
+      // panel row should be reachable via right edges; keep it last
+    } else v.sy={tabs:[],cards:[],btns:[],p:{facts:[]}};
+
+    // IMPORT
+    if(is.import){const st=s.imp.step;
+      v.im={eyebrow:st==='source'?'POINT AT A FOLDER':st==='scan'?'MATCHING BY CONTENTS':'NOTHING CHANGES UNTIL YOU SAY',title:st==='source'?'Add games':st==='scan'?'Looking for games…':'Here’s what I found',isSource:st==='source',isScan:st==='scan',isReview:st==='review',
+        steps:[['1','Choose'],['2','Scan'],['3','Review']].map(([n,l],i)=>{const cur=['source','scan','review'].indexOf(st);return {n,l,bg:i===cur?'rgba(0,123,255,.2)':'transparent',fg:i<=cur?'#fff':'#687384'}}),
+        sources:[['folder_special','~/Games','Watched · 12 games · checked when ezCORE opens',()=>this.startScan()],['create_new_folder','Choose another folder…','Browse this device with your controller',()=>this.startScan()],['usb','Removable drive','“SD-CARD” · 29 GB · plugged in just now',()=>this.askDrive()]].map(([i,l,d,fn],n)=>{const id='im:'+n;const c=this.rowItem(id,fn);return {...c,i,l,d,tr:c.f?'translateX(6px)':'none'}}),
+        found:Math.round(s.imp.pct/100*15),pct:s.imp.pct,spin:rm?'none':'ez-spin 1.6s linear infinite',
+        blips:[[90,120,'#7DE89A',10],[300,90,'#7DE89A',25],[340,300,'#9AA8BC',40],[120,330,'#FFC46B',55],[220,60,'#7DE89A',70],[60,240,'#7DE89A',85]].filter(b=>s.imp.pct>=b[3]).map(([x,y,c])=>({x,y,c})),
+        files:FILES.slice(0,Math.min(FILES.length,Math.floor(s.imp.pct/12)+1)).slice(-7).map((p,i,a)=>{const k=FILES.indexOf(p);return {p,s:FSTAT[k][0],c:FSTAT[k][1],op:(i+1)/a.length}}),
+        results:[...NEWG.map(g=>({t:g.t,d:g.sysName+' · '+g.size,block:g.g.block,s:'Ready',c:'#7DE89A',i:'check'})),{t:'Starfall Courier',d:'Game Boy Advance · same file as one you have',block:'oklch(0.52 0.12 270)',s:'Already added',c:'#9AA8BC',i:'content_copy'},{t:'tide-engine.iso',d:'GameCube · no core installed for this system',block:'#38434C',s:'Skipped',c:'#FFC46B',i:'block'}],
+        btns:[this.btn('im:add','Add 3 games','primary'==='primary'?'':'', 'primary',()=>this.addScanned(),'a'),this.btn('im:back','Choose a different folder','', 'secondary',()=>this.setState({imp:{step:'source',pct:0},focus:'im:0'}))]};
+      if(st==='source')R.screen.push({ids:['im:0','im:1','im:2'],v:true,main:true});if(st==='review')R.screen.push({ids:['im:add','im:back'],v:true,main:true});
+      if(st==='scan')R.screen.push({ids:['im:scan'],main:true});
+    } else v.im={steps:[],sources:[],blips:[],files:[],results:[],btns:[]};
+
+    // CAPSULE
+    if(is.capsule){const gs=s.games.filter(g=>(s.snaps[g.id]||[]).length).slice(0,6);let fr=0;
+      gs.forEach((g,i)=>{if((s.snaps[g.id]||[]).some(x=>s.focus==='cs:'+x.id))fr=i});
+      v.cp={size:'1.4 GB of 64 GB',ty:`translateY(${-Math.max(0,fr-1)*168}px)`,rows:gs.map((g,ri)=>{const sv=s.snaps[g.id];R.screen.push({ids:sv.map(x=>'cs:'+x.id),main:ri===0});
+        return {g:g.g,t:g.t,n:sv.length+(sv.length>1?' snapshots':' snapshot')+' · '+g.sysName,op:Math.abs(ri-fr)>2?.3:1,
+          snaps:sv.map(sn=>{const id='cs:'+sn.id;const c=this.card(id,()=>{const st=this.state;this.setState({sheet:{ret:id,title:sn.l+' · '+g.t,sub:sn.t+' · kept locally only',items:[
+            {id:'sh:res',l:'Resume from this snapshot',i:'play_arrow',fn:()=>{this.setState({sheet:null});this.launchGame(g,null,sn.l)}},
+            {id:'sh:exp',l:'Export to a folder',i:'drive_file_move',fn:()=>{this.setState({sheet:null,focus:id});this.toast('Exported to ~/Games/snapshots','ok')}},
+            {id:'sh:del',l:'Delete snapshot',i:'delete',danger:true,fn:()=>{this.setState({sheet:null});this.delSnap(sn.id)}}]},focus:'sh:res'})});
+            return {...c,bg:g.thumb,t:sn.t,tag:sn.tag||sn.l,tagC:sn.tagC||'#DDE6F4',dot:sn.tag==='Crash-safe'?'#FFC46B':'#3B8BFF',op:1,dtr:'none'}})}})};
+    } else v.cp={rows:[]};
+
+    // SETTINGS
+    if(is.settings){const st=s.set;const tab=st.tab;
+      v.se={tabs:TABS.map(([l,i],n)=>{const id='st:'+n;this.A[id]=()=>this.setState({set:{...st,tab:n},focus:'so:0'});const f=s.focus===id,act=tab===n;return {l,i,bg:act?'rgba(0,123,255,.16)':f?'rgba(221,230,244,.1)':'transparent',fg:act||f?'#fff':'#9AA8BC',sh:f?HALO:act?'inset 0 0 0 1px rgba(0,123,255,.45)':'none',enter:()=>{this.ptr(id)},click:()=>this.click(id)}})};
+      const T=(k,l,d,val)=>({k,l,d,isToggle:true,on:val!==undefined?val:st[k],fn:()=>this.toggleSet(k)});
+      const V=(k,l,d,v2,fn,listening)=>({k,l,d,isValue:true,v:v2,fn,listening});
+      const remapRow=(k,l)=>V(k,l,s.remap&&s.remap.k===k?'Press the button you want to use…':'Controller: '+s.binds[k],s.remap&&s.remap.k===k?'Listening':s.binds[k],()=>{this.setState({remap:{k,l}});clearTimeout(this.remT);this.remT=setTimeout(()=>{if(this.state.remap){this.setState({remap:null});this.toast('No button pressed · '+l+' unchanged','info')}},6000)},s.remap&&s.remap.k===k);
+      const opts=[
+        [V('look','Library look','3D shelf, shelf rows, curved wall, grid or list. The '+gl.view+' button switches it from the library too.',(LOOKS.find(l=>l[0]===s.look)||LOOKS[0])[2],()=>this.cycleLook(1)),T('rm','Reduce motion','Swaps 3D turns, zooms and parallax for quick fades. Follows your system setting until you change it here.',this.rm()),T('ambient','Ambient motion','Stars drift and the room picks up the colour of the selected game.'),V('text','Text size','Applies to every screen. Layouts reflow; nothing gets cut off.',st.text+'%',()=>this.setState({set:{...st,text:st.text>=130?100:st.text+15}}))],
+        [T('resume','Open on your last game','ezCORE starts with your most recent game selected, ready to resume.'),T('auto','Automatic snapshots','A snapshot is taken every time you stop playing, so you always pick up where you stopped.'),T('crash','Crash protection','Runs each game separately; a crash ends only that game. Experimental; desktop only.')],
+        [remapRow('a','Confirm'),remapRow('b','Back'),remapRow('qs','Quick save'),remapRow('ff','Fast-forward'),T('haptics','Haptics','Controller rumble for focus, launches, saves and errors.')],
+        [T('sounds','Interface sounds','Soft cues for moving, selecting, saving and errors. Never plays over a game.'),T('mute','Mute all audio','Silences every game.'),V('vol','Game volume','Applies to all games.',st.vol+'%',()=>this.setState({set:{...st,vol:st.vol>=100?40:st.vol+20}}))],
+        [V('rom','Games folder','Watched for new games when ezCORE opens.','~/Games',()=>this.go('import','im:0',{imp:{step:'source',pct:0}})),V('vault','Time capsule','Where snapshots are kept on this device.','1.4 GB',()=>this.go('capsule')),V('cores','Core directory','Override for verified native cores. Empty = auto-detect.','Auto',()=>this.toast('Core directory stays on auto-detect','info'))],
+        [V('ver','Version','ezCORE frontend.','1.0.0',()=>{}),V('lic','License','App shell.','GPL-3.0-only',()=>{}),V('pol','Content policy','ezCORE ships no games, BIOS files or keys. You add the ones you own.','Read',()=>{}),V('priv','Privacy','No account, no telemetry, no network connections.','Offline',()=>{})]][tab];
+      v.se.opts=opts.map(o=>{const id='so:'+o.k;const it=this.rowItem(id,o.fn);return {...o,...it,tBg:o.on?'#007BFF':'#38434C',kBg:o.on?'#fff':'#BDC7CE',kTr:o.on?'translateX(24px)':'none',vC:o.listening?'#4DA3FF':'#DDE6F4'}});
+      R.screen.push({ids:TABS.map((t,n)=>'st:'+n),v:true,right:v.se.opts[0]&&'so:'+opts[0].k},{ids:opts.map(o=>'so:'+o.k),v:true,left:'st:'+tab,main:true});
+    } else v.se={tabs:[],opts:[]};
+
+    // ONBOARD
+    if(is.onboard){const st=s.ob;
+      const next=()=>{this.setState({ob:st+1,focus:st+1===2?'obl:'+s.look:'ob:0'})};
+      v.ob={s0:st===0,s1:st===1,s2:st===2,s3:st===3,sweep:rm?'none':'ez-sweep 2.8s '+E+' infinite',h1:s.li==='pad'?'Controller ready':'Ready when you are',
+        dots:[0,1,2,3].map(i=>({w:i===st?28:8,c:i===st?'#007BFF':'rgba(221,230,244,.2)'})),
+        btns:st===0?[this.btn('ob:0','Get started','', 'primary',next,'a')]:st===1||st===2?[this.btn('ob:0','Continue','', 'primary',next,st===1?'a':null)]:
+          [this.btn('ob:0','Choose a folder','', 'primary',()=>{this.fromOnboard=true;this.startScan()},'a'),this.btn('ob:1','Not now','', 'secondary',()=>this.go('library','em:add',{games:[]}))]};
+      if(st===2){v.ob.looks=LOOKS.map(([k,i,l,d])=>{const id='obl:'+k;const c=this.card(id,()=>this.setState({look:k,ob:3,focus:'ob:0'}));const act=s.look===k;return {...c,l,d,act,cells:this.cellsFor(k,c.f||act),bg:c.f?'rgba(221,230,244,.1)':act?'rgba(0,123,255,.12)':'rgba(221,230,244,.04)',sh:c.f?HALO:act?'inset 0 0 0 1px rgba(0,123,255,.6)':'inset 0 0 0 1px rgba(221,230,244,.12)'}});R.screen.push({ids:LOOKS.map(l=>'obl:'+l[0]),main:true,restore:'obl:'+s.look})}else v.ob.looks=[];
+      R.screen.push({ids:v.ob.btns.map(b=>b.id),main:st!==2});
+    } else v.ob={btns:[],dots:[],looks:[]};
+
+    // LAUNCH
+    if(s.launch){const L=s.launch,ph=L.ph,fr=L.fr;const full=ph>=1;
+      v.ln={on:true,g:L.g.g,shot:L.g.shot,x:full?120:fr.x,y:full?0:fr.y,w:full?1200:fr.w,h:full?900:fr.h,r:full?0:8,op:ph===3?0:1,dim:ph>=1?.92:0,
+        tr:rm?'none':full?'none':'rotateY(0deg)',ring:ph===1?.7:0,coverOp:ph>=1?0:1,t:rm?'opacity 200ms linear':`left 560ms ${E},top 560ms ${E},width 560ms ${E},height 560ms ${E},border-radius 560ms ${E},opacity 420ms,box-shadow 560ms`,
+        txtOp:ph===2?1:0,title:L.g.t,sub:L.slot==='start'?'Starting from the title screen':L.slot?'Restoring '+L.slot.toLowerCase()+' · '+L.g.core:'Starting · '+L.g.core,prog:ph>=2?100:8};
+    } else v.ln={on:false};
+
+    if(s.search){const q=s.search.q.trim();const res=(q?s.games.filter(g=>(g.t+' '+g.sysName+' '+g.s).toLowerCase().includes(q)):s.games).slice(0,6);
+      const rowsK=[[...'abcdefghij'],[...'klmnopqrst'],[...'uvwxyz0123'],['4','5','6','7','8','9','␣','⌫']];const firstR=res.length?'sr:'+res[0].id:'sr:clear';
+      v.sr={on:true,q:s.search.q,qShow:s.search.q||'Type a title or a system',qC:s.search.q?'#fff':'#687384',label:q?(res.length?res.length+(res.length>1?' matches':' match'):'No matches'):'Recently played',none:!!q&&!res.length,anim:rm?'none':'ez-rise 320ms '+E+' both',
+        keys:rowsK.flat().map(k=>{const id='kb:'+k;const f=s.focus===id;this.A[id]=()=>this.typeQ(k);return {l:k==='␣'?'Space':k==='⌫'?'':k.toUpperCase(),hasI:k==='⌫',span:k==='␣'||k==='⌫'?'span 2':'span 1',bg:f?'#0086FF':'rgba(221,230,244,.06)',fg:f?'#fff':'#DDE6F4',sh:f?HALO:'inset 0 0 0 1px rgba(221,230,244,.1)',tr:s.pr===id?'scale(.92)':f?'translateY(-2px)':'none',enter:()=>this.ptr(id),click:()=>this.click(id)}}),
+        res:res.map(g=>{const id='sr:'+g.id;const it=this.rowItem(id,()=>this.setState({search:null,filter:'all',selId:g.id},()=>this.fixFocus('cv:'+g.id)));return {...it,g:g.g,t:g.t,sub:g.sysName+' · '+g.last}}),
+        clear:this.btn('sr:clear','Clear search','backspace','secondary',()=>this.setState(st=>({search:{...st.search,q:''},focus:'kb:a'})))};
+      rowsK.forEach((r,i)=>R.search.push({ids:r.map(k=>'kb:'+k),main:i===0,right:firstR}));
+      R.search.push(res.length?{ids:res.map(g=>'sr:'+g.id),v:true,left:'kb:j'}:{ids:['sr:clear'],left:'kb:j'});
+    } else v.sr={on:false,keys:[],res:[],clear:{}};
+    // SHEET / DIALOG / TOAST
+    if(s.sheet){v.sh={on:true,title:s.sheet.title,sub:s.sheet.sub,anim:rm?'none':'ez-rise 320ms '+E+' both',close:()=>this.setState({sheet:null,focus:s.sheet.ret}),
+      items:s.sheet.items.map(it=>{const b=this.btn(it.id,it.l,it.i,it.danger?'danger':'secondary',it.fn);if(!it.danger&&s.focus!==it.id){b.bg='transparent';b.sh='none'}return b})};R.sheet.push({ids:s.sheet.items.map(i=>i.id),v:true,main:true})}
+    else v.sh={on:false,items:[]};
+    if(s.dialog){const d=s.dialog;v.dg={on:true,icon:d.icon,iconC:d.iconC||'#4DA3FF',title:d.title,body:d.body,anim:d.tone==='error'&&!rm?'ez-shake 360ms '+E:rm?'none':'ez-rise 320ms '+E+' both',btns:d.btns.map(b=>this.btn(b.id,b.l,'',b.kind,b.fn,b.g))};R.dialog.push({ids:d.btns.map(b=>b.id),main:true})}
+    else v.dg={on:false,btns:[]};
+    v.to=s.toast?{op:1,b:is.player?820:76,msg:s.toast.msg,icon:s.toast.icon,iconC:s.toast.iconC,undo:!!s.toast.undo,undoClick:()=>this.undo(),pe:'auto'}:{op:0,b:56,msg:'',icon:'',pe:'none'};
+
+    // HINTS
+    const H=(k,l)=>({k:gl[k],l});const L=this.layer();let hints=[];
+    if(L==='dialog')hints=[H('a','Select'),H('b','Cancel')];else if(L==='search')hints=[H('a',s.focus.startsWith('sr:')?'Go to game':'Type'),H('b','Close')];else if(L==='sheet')hints=[H('a','Select'),H('b','Close')];
+    else if(s.focus.startsWith('rail:'))hints=[H('a','Open'),H('b','Back')];
+    else switch(s.screen){
+      case 'library':hints=empty?[H('a','Select')]:[H('a',selG&&selG.snaps?'Resume':'Play'),H('y','Details'),H('x','Options'),{k:gl.lb+' '+gl.rb,l:'System'},H('view','Look')];break;
+      case 'detail':hints=[H('a','Select'),H('y','Favorite'),H('b','Back')];break;
+      case 'player':hints=s.paused?[H('a','Select'),H('b','Resume')]:[];break;
+      case 'systems':hints=[H('a',s.coreTab==='inst'?'Show games':'Install'),...(s.coreTab==='inst'?[H('x','Remove')]:[]),{k:gl.lb+' '+gl.rb,l:'Tab'},H('b','Library')];break;
+      case 'capsule':hints=[H('a','Options'),H('x','Delete'),H('b','Library')];break;
+      case 'settings':hints=[H('a',s.remap?'Listening…':'Change'),{k:gl.lb+' '+gl.rb,l:'Section'},H('b','Library')];break;
+      case 'cheats':hints=[H('a','Toggle'),H('b','Back')];break;
+      case 'import':hints=s.imp.step==='scan'?[H('b','Stop scan')]:[H('a','Select'),H('b','Back')];break;
+      case 'onboard':hints=[H('a','Continue')].concat(s.ob>0?[H('b','Back')]:[]);break;}
+    if(s.toast&&s.toast.undo)hints=[H('y','Undo'),...hints.filter(h=>h.k!==gl.y)];
+    v.hints=hints;v.showHints=hints.length>0&&!s.launch;
+    v.onStageMove=()=>{if(!this.active){this.active=true;this.forceUpdate()}};v.onStageLeave=()=>{if(this.props.embedded&&this.active){this.active=false;this.forceUpdate()}};v.onCtx=e=>{e.preventDefault();if(s.screen==='library'&&s.focus.startsWith('cv:'))this.gameSheet(s.selId);else if(s.screen==='capsule'&&s.focus.startsWith('cs:'))this.A[s.focus]&&this.A[s.focus]()};
+    return v;
+  }
+}
+</script>
+</body>
+</html>
