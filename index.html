@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0xj1nn.github.io/">
 <meta property="og:title" content="Jinit (0xJ1nn) · solo developer">
-<meta property="og:description" content="Two apps live in both stores, a modular emulator and a trading workstation in the works, and the libraries in between. One person, shipping in public.">
+<meta property="og:description" content="KliKey and FlashChat live in both stores, a modular emulator and a trading workstation in the works, and the libraries in between. One person, shipping in public.">
 <meta property="og:image" content="https://0xj1nn.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -126,10 +126,14 @@ h2{font:600 clamp(34px,4.4vw,54px)/1.02 var(--sans);letter-spacing:-.045em;margi
 
 /* ---------- KliKey: the app's own Build your own screen ---------- */
 .kkf{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(71,240,198,.16),transparent 70%),#0c0d0f}
-.kkf iframe{inset:26px 0 26px;height:calc(100% - 52px)}
-.kkf .live{left:18px;bottom:18px}
-.klikey .visual{min-height:720px}
-@media(max-width:900px){.klikey .visual{min-height:620px}.kkf .live{display:none}}
+.kkf iframe{inset:22px 0 92px;height:calc(100% - 114px)}
+.kk-roll{white-space:nowrap;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:14px 22px;font:600 16px/1 var(--sans);background:var(--klikey);color:#04110d;cursor:pointer;box-shadow:0 12px 34px -8px rgba(71,240,198,.6);transition:transform .15s,box-shadow .2s}
+.kk-roll:hover{transform:translateX(-50%) translateY(-1px);box-shadow:0 16px 38px -8px rgba(71,240,198,.75)}
+.kk-roll:active{transform:translateX(-50%) scale(.97)}
+.kk-roll svg{width:20px;height:20px;transition:transform .6s var(--ease)}
+.kk-roll.spin svg{transform:rotate(360deg)}
+.klikey .visual{min-height:760px}
+@media(max-width:900px){.klikey .visual{min-height:680px}}
 
 /* ---------- FlashChat: real app screens ---------- */
 .fcw{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(201,255,61,.14),transparent 70%),#121312;overflow:hidden;perspective:1400px}
@@ -218,11 +222,11 @@ footer a:hover{color:var(--ink)}
     <div>
       <div class="label">Jinit · solo developer</div>
       <h1>I build apps alone and <em>ship&nbsp;them.</em></h1>
-      <p class="lede">Design, code, backend, store listings, support: <b>all one person.</b> Two apps live on the App Store and Google Play, a modular emulator and a trading workstation in the works, and the Python libraries I needed along the way.</p>
+      <p class="lede">Design, code, backend, store listings, support: <b>all one person.</b> KliKey and FlashChat live on the App Store and Google Play, a modular emulator and a trading workstation in the works, and the Python libraries I needed along the way.</p>
       <div class="facts">
-        <div class="fact"><b>2</b><span>apps live in both stores</span></div>
-        <div class="fact"><b>10</b><span>open-source repos</span></div>
-        <div class="fact"><b>1</b><span>person doing all of it</span></div>
+        <div class="fact"><b>Live</b><span>on the App Store and Google Play</span></div>
+        <div class="fact"><b>Open</b><span>source, from libraries to cores</span></div>
+        <div class="fact"><b>Solo</b><span>design, code and support</span></div>
       </div>
     </div>
     <div class="apps" aria-label="Products">
@@ -267,10 +271,10 @@ footer a:hover{color:var(--ink)}
       <article id="klikey" class="product klikey flip rv">
         <div class="copy">
           <div class="ptop"><img src="assets/icon-klikey.png" alt="" width="50" height="50"><div><div class="name">KliKey</div><div class="kind">Keyboard · iOS &amp; Android</div></div></div>
-          <h3>There's someone in your spacebar.</h3>
-          <p>A keyboard with Tok, a small robot who follows your cursor and winces when you hit delete. 34 themes, music voices, 73 languages, and no data collected.</p>
-          <p>Or build your own from nine parts: keys, scene, colour, legends, spacebar, press, trail, voice and Tok. Tap <b style="color:var(--ink);font-weight:500">Surprise</b> in the builder: it is the app's own, running in your browser.</p>
-          <ul class="tags"><li>Native iOS + Android</li><li>73 languages</li><li>No data collected</li></ul>
+          <h3>Build your own keyboard. Or let it surprise you.</h3>
+          <p>Pick the keys, scene, colour, legends, spacebar, press, trail, voice and Tok, part by part. Or hit <b style="color:var(--ink);font-weight:500">Surprise me</b> and get a whole new keyboard in one tap.</p>
+          <p>Plus a growing collection of themes, with new ones added all the time, music voices, languages from all over the world, and no data collected. The builder here is the app's own, running in your browser.</p>
+          <ul class="tags"><li>Native iOS + Android</li><li>New themes all the time</li><li>No data collected</li></ul>
           <div class="btns">
             <a class="btn primary" href="https://apps.apple.com/us/app/klikey-themes-sound-haptics/id6830247346">App Store</a>
             <a class="btn" href="https://play.google.com/store/apps/details?id=com.jinultimate.klikey">Google Play</a>
@@ -279,8 +283,8 @@ footer a:hover{color:var(--ink)}
         </div>
         <div class="visual">
           <div class="kkf">
-            <span class="live">Live · the app's own builder</span>
-            <iframe src="embed/klikey/" title="KliKey, Build your own" loading="lazy"></iframe>
+            <button class="kk-roll" id="kkRoll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></svg>Surprise me</button>
+            <iframe id="kkFrame" src="embed/klikey/" title="KliKey, Build your own" loading="lazy"></iframe>
           </div>
         </div>
       </article>
@@ -308,8 +312,8 @@ footer a:hover{color:var(--ink)}
         <div class="copy">
           <div class="ptop"><img src="assets/icon-ezchain.png" alt="" width="50" height="50"><div><div class="name">ezCHAIN <span class="wip">In progress</span></div><div class="kind">Trading workstation · open source</div></div></div>
           <h3>Your keys. Your strategies.</h3>
-          <p>A self-hostable, multi-chain trading workstation: live market data across 12 chains, an append-only ledger, backtests and a plugin SDK for your own strategies. It ships with none of its own. Paper trading only while it's being built.</p>
-          <ul class="tags"><li>AGPL-3.0</li><li>Python · Rust · TypeScript</li><li>12 chains</li></ul>
+          <p>A self-hostable, multi-chain trading workstation: live market data across the major chains, an append-only ledger, backtests and a plugin SDK for your own strategies. It ships with none of its own. Paper trading only while it's being built.</p>
+          <ul class="tags"><li>AGPL-3.0</li><li>Python · Rust · TypeScript</li><li>Multi-chain</li></ul>
           <div class="btns">
             <a class="btn primary" href="https://github.com/0xJ1nn/ezchain">View on GitHub</a>
           </div>
@@ -394,6 +398,12 @@ function whileVisible(el, start, stop){
     }, 1900); }, () => { clearInterval(t); t = 0; });
   });
 })();
+
+/* ---------- KliKey: the site's Surprise me runs the builder's own Surprise ---------- */
+$('kkRoll').addEventListener('click', () => {
+  const b = $('kkRoll'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+  try { $('kkFrame').contentWindow.kkSurprise(); } catch {}
+});
 
 /* ---------- FlashChat: real screens, rendered from the app's own Flutter code ---------- */
 (() => {
