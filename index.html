@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jinit (0xJ1nn) · solo developer</title>
-<meta name="description" content="I design, build and ship apps on my own: KliKey and FlashChat on the App Store and Google Play, the ezCORE modular emulator, the ezCHAIN trading workstation and open-source Solana libraries for Python.">
+<meta name="description" content="I design, build and ship apps on my own: KliKey and FlashChat on the App Store and Google Play, the ezCORE modular emulator, the ezCHAIN AI trading harness and open-source Solana libraries for Python.">
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0xj1nn.github.io/">
 <meta property="og:title" content="Jinit (0xJ1nn) · solo developer">
-<meta property="og:description" content="KliKey and FlashChat live in both stores, a modular emulator and a trading workstation in the works, and the libraries in between. One person, shipping in public.">
+<meta property="og:description" content="KliKey and FlashChat live in both stores, a modular emulator and an AI trading harness in the works, and the libraries in between. One person, shipping in public.">
 <meta property="og:image" content="https://0xj1nn.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -126,12 +126,28 @@ h2{font:600 clamp(34px,4.4vw,54px)/1.02 var(--sans);letter-spacing:-.045em;margi
 
 /* ---------- KliKey: the app's own Build your own screen ---------- */
 .kkf{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(71,240,198,.16),transparent 70%),#0c0d0f}
-.kkf iframe{inset:22px 0 92px;height:calc(100% - 114px)}
-.kk-roll{white-space:nowrap;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:14px 22px;font:600 16px/1 var(--sans);background:var(--klikey);color:#04110d;cursor:pointer;box-shadow:0 12px 34px -8px rgba(71,240,198,.6);transition:transform .15s,box-shadow .2s}
-.kk-roll:hover{transform:translateX(-50%) translateY(-1px);box-shadow:0 16px 38px -8px rgba(71,240,198,.75)}
-.kk-roll:active{transform:translateX(-50%) scale(.97)}
-.kk-roll svg{width:20px;height:20px;transition:transform .6s var(--ease)}
-.kk-roll.spin svg{transform:rotate(360deg)}
+.kkf iframe{inset:22px 0 106px;height:calc(100% - 128px)}
+@property --kka{syntax:'<angle>';inherits:false;initial-value:0deg}
+.kk-roll{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%);display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 26px 0 7px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;font:600 16px/1 var(--sans);letter-spacing:-.015em;color:#f6f7f7;
+  background:linear-gradient(180deg,#1a1c1f,#111214) padding-box,conic-gradient(from var(--kka),#47f0c6,#7fdcff,#b9a4ff,#ff9ec7,#47f0c6) border-box;
+  box-shadow:0 18px 40px -18px rgba(71,240,198,.55),0 2px 0 rgba(255,255,255,.04) inset;
+  animation:kkb 7s linear infinite;transition:transform .25s var(--ease),box-shadow .25s}
+@keyframes kkb{to{--kka:360deg}}
+.kk-roll:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 22px 46px -16px rgba(71,240,198,.7),0 2px 0 rgba(255,255,255,.05) inset}
+.kk-roll:active{transform:translateX(-50%) scale(.97);transition-duration:.08s}
+.kk-roll:focus-visible{outline:2px solid var(--klikey);outline-offset:4px}
+.kk-die{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#062019;
+  background:radial-gradient(120% 120% at 30% 20%,#8dffe3 0%,#47f0c6 45%,#23c99f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,60,45,.35),0 4px 14px -4px rgba(71,240,198,.8)}
+.kk-die svg{width:24px;height:24px;display:block}
+.kk-die:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--klikey);opacity:0}
+.kk-roll.roll .kk-die svg{animation:tumble .6s cubic-bezier(.2,1.3,.4,1)}
+.kk-roll.roll .kk-die:after{animation:burst .6s ease-out}
+@keyframes tumble{0%{transform:rotate(0) scale(1)}35%{transform:rotate(200deg) scale(.72)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes burst{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.kk-roll small{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#7d8a86;margin-bottom:6px}
+.kk-roll .lbl{display:flex;flex-direction:column;align-items:flex-start}
+@media (prefers-reduced-motion:reduce){.kk-roll{animation:none}}
 .klikey .visual{min-height:760px}
 @media(max-width:900px){.klikey .visual{min-height:680px}}
 
@@ -222,7 +238,7 @@ footer a:hover{color:var(--ink)}
     <div>
       <div class="label">Jinit · solo developer</div>
       <h1>I build apps alone and <em>ship&nbsp;them.</em></h1>
-      <p class="lede">Design, code, backend, store listings, support: <b>all one person.</b> KliKey and FlashChat live on the App Store and Google Play, a modular emulator and a trading workstation in the works, and the Python libraries I needed along the way.</p>
+      <p class="lede">Design, code, backend, store listings, support: <b>all one person.</b> KliKey and FlashChat live on the App Store and Google Play, a modular emulator and an AI trading harness in the works, and the Python libraries I needed along the way.</p>
       <div class="facts">
         <div class="fact"><b>Live</b><span>on the App Store and Google Play</span></div>
         <div class="fact"><b>Open</b><span>source, from libraries to cores</span></div>
@@ -283,7 +299,7 @@ footer a:hover{color:var(--ink)}
         </div>
         <div class="visual">
           <div class="kkf">
-            <button class="kk-roll" id="kkRoll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></svg>Surprise me</button>
+            <button class="kk-roll" id="kkRoll" type="button" aria-label="Surprise me: roll a random keyboard"><span class="kk-die" id="kkDie"></span><span class="lbl"><small>Build your own</small>Surprise me</span></button>
             <iframe id="kkFrame" src="embed/klikey/" title="KliKey, Build your own" loading="lazy"></iframe>
           </div>
         </div>
@@ -310,9 +326,9 @@ footer a:hover{color:var(--ink)}
 
       <article id="ezchain" class="product ezchain flip rv">
         <div class="copy">
-          <div class="ptop"><img src="assets/icon-ezchain.png" alt="" width="50" height="50"><div><div class="name">ezCHAIN <span class="wip">In progress</span></div><div class="kind">Trading workstation · open source</div></div></div>
+          <div class="ptop"><img src="assets/icon-ezchain.png" alt="" width="50" height="50"><div><div class="name">ezCHAIN <span class="wip">In progress</span></div><div class="kind">AI trading harness · open source</div></div></div>
           <h3>Your keys. Your strategies.</h3>
-          <p>A self-hostable, multi-chain trading workstation: live market data across the major chains, an append-only ledger, backtests and a plugin SDK for your own strategies. It ships with none of its own. Paper trading only while it's being built.</p>
+          <p>An AI trading harness, made to make the trading you already do even easier. Live market data across the major chains, an append-only ledger, backtests and a plugin SDK for your own strategies, in one self-hostable place. Paper trading only while it's being built.</p>
           <ul class="tags"><li>AGPL-3.0</li><li>Python · Rust · TypeScript</li><li>Multi-chain</li></ul>
           <div class="btns">
             <a class="btn primary" href="https://github.com/0xJ1nn/ezchain">View on GitHub</a>
@@ -400,8 +416,14 @@ function whileVisible(el, start, stop){
 })();
 
 /* ---------- KliKey: the site's Surprise me runs the builder's own Surprise ---------- */
+const PIPS = {1:[[12,12]],2:[[8,8],[16,16]],3:[[8,8],[12,12],[16,16]],4:[[8,8],[16,8],[8,16],[16,16]],5:[[8,8],[16,8],[12,12],[8,16],[16,16]],6:[[8,7.5],[16,7.5],[8,12],[16,12],[8,16.5],[16,16.5]]};
+let face = 5;
+const die = n => `<svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>${PIPS[n].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.55" fill="currentColor"/>`).join('')}</svg>`;
+$('kkDie').innerHTML = die(face);
 $('kkRoll').addEventListener('click', () => {
-  const b = $('kkRoll'); b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+  const b = $('kkRoll'); b.classList.remove('roll'); void b.offsetWidth; b.classList.add('roll');
+  let n; do n = 1 + Math.floor(Math.random()*6); while (n === face); face = n;
+  setTimeout(() => $('kkDie').innerHTML = die(face), REDUCED ? 0 : 200);
   try { $('kkFrame').contentWindow.kkSurprise(); } catch {}
 });
 
